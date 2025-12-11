@@ -1,0 +1,7 @@
+*.db
+*.zip
+models/
+develop_tmp/
+*.pdf
+*.md
+*.exe

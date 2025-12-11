@@ -1,0 +1,1182 @@
+{
+    "1005": {
+        "name": "动画 (主分区)",
+        "category": "动画",
+        "weight": 0.5
+    },
+    "2037": {
+        "name": "同人动画",
+        "category": "动画",
+        "weight": 0.3
+    },
+    "2038": {
+        "name": "模玩周边",
+        "category": "动画",
+        "weight": 0.5
+    },
+    "2039": {
+        "name": "cosplay",
+        "category": "动画",
+        "weight": 0.1
+    },
+    "2040": {
+        "name": "二次元线下",
+        "category": "动画",
+        "weight": 0.1
+    },
+    "2041": {
+        "name": "动漫剪辑",
+        "category": "动画",
+        "weight": 0.2
+    },
+    "2042": {
+        "name": "动漫评论",
+        "category": "动画",
+        "weight": 1.4444
+    },
+    "2043": {
+        "name": "动漫速读",
+        "category": "动画",
+        "weight": 0.1
+    },
+    "2044": {
+        "name": "动漫配音",
+        "category": "动画",
+        "weight": 0.2
+    },
+    "2045": {
+        "name": "动漫资讯",
+        "category": "动画",
+        "weight": 0.3
+    },
+    "2046": {
+        "name": "网文解读",
+        "category": "动画",
+        "weight": 1.2222
+    },
+    "2047": {
+        "name": "虚拟up主",
+        "category": "动画",
+        "weight": 0.2
+    },
+    "2048": {
+        "name": "特摄",
+        "category": "动画",
+        "weight": 0.5
+    },
+    "2049": {
+        "name": "布袋戏",
+        "category": "动画",
+        "weight": 0.2
+    },
+    "2050": {
+        "name": "漫画·动态漫",
+        "category": "动画",
+        "weight": 0.5
+    },
+    "2051": {
+        "name": "广播剧",
+        "category": "动画",
+        "weight": 0.2
+    },
+    "2052": {
+        "name": "动漫reaction",
+        "category": "动画",
+        "weight": 0.1
+    },
+    "2053": {
+        "name": "动漫教学",
+        "category": "动画",
+        "weight": 1.0
+    },
+    "2054": {
+        "name": "二次元其他",
+        "category": "动画",
+        "weight": 0.2
+    },
+    "1008": {
+        "name": "游戏 (主分区)",
+        "category": "游戏",
+        "weight": 1.4444
+    },
+    "2064": {
+        "name": "单人RPG游戏",
+        "category": "游戏",
+        "weight": 1.6667
+    },
+    "2065": {
+        "name": "MMORPG游戏",
+        "category": "游戏",
+        "weight": 1.0
+    },
+    "2066": {
+        "name": "单机主机类游戏",
+        "category": "游戏",
+        "weight": 1.4444
+    },
+    "2067": {
+        "name": "SLG游戏",
+        "category": "游戏",
+        "weight": 2.7778
+    },
+    "2068": {
+        "name": "回合制策略游戏",
+        "category": "游戏",
+        "weight": 2.5556
+    },
+    "2069": {
+        "name": "即时策略游戏",
+        "category": "游戏",
+        "weight": 2.7778
+    },
+    "2070": {
+        "name": "MOBA游戏",
+        "category": "游戏",
+        "weight": 0.5
+    },
+    "2071": {
+        "name": "射击游戏",
+        "category": "游戏",
+        "weight": 0.5
+    },
+    "2072": {
+        "name": "体育竞速游戏",
+        "category": "游戏",
+        "weight": 0.5
+    },
+    "2073": {
+        "name": "动作竞技游戏",
+        "category": "游戏",
+        "weight": 0.5
+    },
+    "2074": {
+        "name": "音游舞游",
+        "category": "游戏",
+        "weight": 0.3
+    },
+    "2075": {
+        "name": "模拟经营游戏",
+        "category": "游戏",
+        "weight": 2.3333
+    },
+    "2076": {
+        "name": "女性向游戏",
+        "category": "游戏",
+        "weight": 0.1
+    },
+    "2077": {
+        "name": "休闲/小游戏",
+        "category": "游戏",
+        "weight": 0.2
+    },
+    "2078": {
+        "name": "沙盒类",
+        "category": "游戏",
+        "weight": 3.0
+    },
+    "2079": {
+        "name": "其他游戏",
+        "category": "游戏",
+        "weight": 0.5
+    },
+    "1007": {
+        "name": "鬼畜 (主分区)",
+        "category": "鬼畜",
+        "weight": 0.1
+    },
+    "2059": {
+        "name": "鬼畜调教",
+        "category": "鬼畜",
+        "weight": 0.1
+    },
+    "2060": {
+        "name": "鬼畜剧场",
+        "category": "鬼畜",
+        "weight": 0.1
+    },
+    "2061": {
+        "name": "人力VOCALOID",
+        "category": "鬼畜",
+        "weight": 0.1
+    },
+    "2062": {
+        "name": "音MAD",
+        "category": "鬼畜",
+        "weight": 0.2
+    },
+    "2063": {
+        "name": "鬼畜综合",
+        "category": "鬼畜",
+        "weight": 0.1
+    },
+    "1003": {
+        "name": "音乐 (主分区)",
+        "category": "音乐",
+        "weight": 0.5
+    },
+    "2016": {
+        "name": "原创音乐",
+        "category": "音乐",
+        "weight": 1.0
+    },
+    "2017": {
+        "name": "MV",
+        "category": "音乐",
+        "weight": 0.3
+    },
+    "2018": {
+        "name": "音乐现场",
+        "category": "音乐",
+        "weight": 0.5
+    },
+    "2019": {
+        "name": "乐迷饭拍",
+        "category": "音乐",
+        "weight": 0.1
+    },
+    "2020": {
+        "name": "翻唱",
+        "category": "音乐",
+        "weight": 0.2
+    },
+    "2021": {
+        "name": "演奏",
+        "category": "音乐",
+        "weight": 1.4444
+    },
+    "2022": {
+        "name": "VOCALOID",
+        "category": "音乐",
+        "weight": 0.2
+    },
+    "2023": {
+        "name": "AI音乐",
+        "category": "音乐",
+        "weight": 2.7778
+    },
+    "2024": {
+        "name": "电台·歌单",
+        "category": "音乐",
+        "weight": 0.5
+    },
+    "2025": {
+        "name": "音乐教学",
+        "category": "音乐",
+        "weight": 1.0
+    },
+    "2026": {
+        "name": "乐评盘点",
+        "category": "音乐",
+        "weight": 1.2222
+    },
+    "2027": {
+        "name": "音乐综合",
+        "category": "音乐",
+        "weight": 0.5
+    },
+    "1004": {
+        "name": "舞蹈 (主分区)",
+        "category": "舞蹈",
+        "weight": 0.1
+    },
+    "2028": {
+        "name": "宅舞",
+        "category": "舞蹈",
+        "weight": 0.1
+    },
+    "2029": {
+        "name": "街舞",
+        "category": "舞蹈",
+        "weight": 0.1
+    },
+    "2030": {
+        "name": "颜值·网红舞",
+        "category": "舞蹈",
+        "weight": 0.1
+    },
+    "2031": {
+        "name": "明星舞蹈",
+        "category": "舞蹈",
+        "weight": 0.1
+    },
+    "2032": {
+        "name": "国风舞蹈",
+        "category": "舞蹈",
+        "weight": 0.1
+    },
+    "2033": {
+        "name": "舞蹈教学",
+        "category": "舞蹈",
+        "weight": 0.2
+    },
+    "2034": {
+        "name": "芭蕾舞",
+        "category": "舞蹈",
+        "weight": 0.5
+    },
+    "2035": {
+        "name": "wota艺",
+        "category": "舞蹈",
+        "weight": 0.1
+    },
+    "2036": {
+        "name": "舞蹈综合",
+        "category": "舞蹈",
+        "weight": 0.1
+    },
+    "1001": {
+        "name": "影视 (主分区)",
+        "category": "影视",
+        "weight": 1.0
+    },
+    "2001": {
+        "name": "影视解读",
+        "category": "影视",
+        "weight": 1.8889
+    },
+    "2002": {
+        "name": "影视剪辑",
+        "category": "影视",
+        "weight": 0.2
+    },
+    "2003": {
+        "name": "影视资讯",
+        "category": "影视",
+        "weight": 0.5
+    },
+    "2004": {
+        "name": "影视正片搬运",
+        "category": "影视",
+        "weight": 0.5
+    },
+    "2005": {
+        "name": "短剧短片",
+        "category": "影视",
+        "weight": 0.2
+    },
+    "2006": {
+        "name": "AI影视",
+        "category": "影视",
+        "weight": 2.3333
+    },
+    "2007": {
+        "name": "影视reaction",
+        "category": "影视",
+        "weight": 0.1
+    },
+    "2008": {
+        "name": "影视综合",
+        "category": "影视",
+        "weight": 0.5
+    },
+    "1002": {
+        "name": "娱乐 (主分区)",
+        "category": "娱乐",
+        "weight": 0.1
+    },
+    "2009": {
+        "name": "娱乐评论",
+        "category": "娱乐",
+        "weight": 0.1
+    },
+    "2010": {
+        "name": "明星剪辑",
+        "category": "娱乐",
+        "weight": 0.1
+    },
+    "2011": {
+        "name": "娱乐饭拍&现场",
+        "category": "娱乐",
+        "weight": 0.1
+    },
+    "2012": {
+        "name": "娱乐资讯",
+        "category": "娱乐",
+        "weight": 0.1
+    },
+    "2013": {
+        "name": "娱乐reaction",
+        "category": "娱乐",
+        "weight": 0.1
+    },
+    "2014": {
+        "name": "娱乐综艺正片",
+        "category": "娱乐",
+        "weight": 0.1
+    },
+    "2015": {
+        "name": "娱乐综合",
+        "category": "娱乐",
+        "weight": 0.1
+    },
+    "1010": {
+        "name": "知识 (主分区)",
+        "category": "知识",
+        "weight": 4.5556
+    },
+    "2084": {
+        "name": "应试教育",
+        "category": "知识",
+        "weight": 0.65
+    },
+    "2085": {
+        "name": "非应试语言学习",
+        "category": "知识",
+        "weight": 2.3333
+    },
+    "2086": {
+        "name": "大学专业知识",
+        "category": "知识",
+        "weight": 4.1111
+    },
+    "2087": {
+        "name": "商业财经",
+        "category": "知识",
+        "weight": 4.5556
+    },
+    "2088": {
+        "name": "社会观察",
+        "category": "知识",
+        "weight": 4.3333
+    },
+    "2089": {
+        "name": "时政解读",
+        "category": "知识",
+        "weight": 4.5556
+    },
+    "2090": {
+        "name": "人文历史",
+        "category": "知识",
+        "weight": 4.7778
+    },
+    "2091": {
+        "name": "设计艺术",
+        "category": "知识",
+        "weight": 2.7778
+    },
+    "2092": {
+        "name": "心理杂谈",
+        "category": "知识",
+        "weight": 3.2222
+    },
+    "2093": {
+        "name": "职场发展",
+        "category": "知识",
+        "weight": 1.8889
+    },
+    "2094": {
+        "name": "科学科普",
+        "category": "知识",
+        "weight": 3.2222
+    },
+    "2095": {
+        "name": "其他知识杂谈",
+        "category": "知识",
+        "weight": 2.3333
+    },
+    "1012": {
+        "name": "科技数码 (主分区)",
+        "category": "科技数码",
+        "weight": 3.2222
+    },
+    "2099": {
+        "name": "电脑",
+        "category": "科技数码",
+        "weight": 2.7778
+    },
+    "2100": {
+        "name": "手机",
+        "category": "科技数码",
+        "weight": 1.6667
+    },
+    "2101": {
+        "name": "平板电脑",
+        "category": "科技数码",
+        "weight": 1.6667
+    },
+    "2102": {
+        "name": "摄影摄像",
+        "category": "科技数码",
+        "weight": 2.3333
+    },
+    "2103": {
+        "name": "工程机械",
+        "category": "科技数码",
+        "weight": 3.8889
+    },
+    "2104": {
+        "name": "自制发明/设备",
+        "category": "科技数码",
+        "weight": 2.3333
+    },
+    "2105": {
+        "name": "科技数码综合",
+        "category": "科技数码",
+        "weight": 3.2222
+    },
+    "1009": {
+        "name": "资讯 (主分区)",
+        "category": "资讯",
+        "weight": 3.6667
+    },
+    "2080": {
+        "name": "时政资讯",
+        "category": "资讯",
+        "weight": 4.3333
+    },
+    "2081": {
+        "name": "海外资讯",
+        "category": "资讯",
+        "weight": 4.1111
+    },
+    "2082": {
+        "name": "社会资讯",
+        "category": "资讯",
+        "weight": 3.2222
+    },
+    "2083": {
+        "name": "综合资讯",
+        "category": "资讯",
+        "weight": 2.7778
+    },
+    "1020": {
+        "name": "美食 (主分区)",
+        "category": "美食",
+        "weight": 0.2
+    },
+    "2149": {
+        "name": "美食制作",
+        "category": "美食",
+        "weight": 0.2
+    },
+    "2150": {
+        "name": "美食探店",
+        "category": "美食",
+        "weight": 0.1
+    },
+    "2151": {
+        "name": "美食测评",
+        "category": "美食",
+        "weight": 0.1
+    },
+    "2152": {
+        "name": "美食记录",
+        "category": "美食",
+        "weight": 0.1
+    },
+    "2153": {
+        "name": "美食综合",
+        "category": "美食",
+        "weight": 0.1
+    },
+    "1021": {
+        "name": "小剧场 (主分区)",
+        "category": "小剧场",
+        "weight": 0.1
+    },
+    "2154": {
+        "name": "剧情演绎",
+        "category": "小剧场",
+        "weight": 0.1
+    },
+    "2155": {
+        "name": "语言类小剧场",
+        "category": "小剧场",
+        "weight": 0.1
+    },
+    "2156": {
+        "name": "UP主小综艺",
+        "category": "小剧场",
+        "weight": 0.1
+    },
+    "2157": {
+        "name": "街头采访",
+        "category": "小剧场",
+        "weight": 0.1
+    },
+    "1013": {
+        "name": "汽车 (主分区)",
+        "category": "汽车",
+        "weight": 1.0
+    },
+    "2106": {
+        "name": "汽车测评",
+        "category": "汽车",
+        "weight": 0.5
+    },
+    "2107": {
+        "name": "汽车文化",
+        "category": "汽车",
+        "weight": 0.5
+    },
+    "2108": {
+        "name": "汽车生活",
+        "category": "汽车",
+        "weight": 0.2
+    },
+    "2109": {
+        "name": "汽车技术",
+        "category": "汽车",
+        "weight": 2.3333
+    },
+    "2110": {
+        "name": "汽车综合",
+        "category": "汽车",
+        "weight": 0.5
+    },
+    "1014": {
+        "name": "时尚美妆 (主分区)",
+        "category": "时尚美妆",
+        "weight": 0.1
+    },
+    "2111": {
+        "name": "美妆",
+        "category": "时尚美妆",
+        "weight": 0.1
+    },
+    "2112": {
+        "name": "护肤",
+        "category": "时尚美妆",
+        "weight": 0.1
+    },
+    "2113": {
+        "name": "仿装cos",
+        "category": "时尚美妆",
+        "weight": 0.1
+    },
+    "2114": {
+        "name": "鞋服穿搭",
+        "category": "时尚美妆",
+        "weight": 0.1
+    },
+    "2115": {
+        "name": "箱包配饰",
+        "category": "时尚美妆",
+        "weight": 0.1
+    },
+    "2116": {
+        "name": "珠宝首饰",
+        "category": "时尚美妆",
+        "weight": 0.1
+    },
+    "2117": {
+        "name": "三坑",
+        "category": "时尚美妆",
+        "weight": 0.1
+    },
+    "2118": {
+        "name": "时尚解读",
+        "category": "时尚美妆",
+        "weight": 0.2
+    },
+    "2119": {
+        "name": "时尚综合",
+        "category": "时尚美妆",
+        "weight": 0.1
+    },
+    "1018": {
+        "name": "体育运动 (主分区)",
+        "category": "体育运动",
+        "weight": 0.5
+    },
+    "2133": {
+        "name": "潮流运动",
+        "category": "体育运动",
+        "weight": 0.2
+    },
+    "2134": {
+        "name": "足球",
+        "category": "体育运动",
+        "weight": 0.5
+    },
+    "2135": {
+        "name": "篮球",
+        "category": "体育运动",
+        "weight": 0.5
+    },
+    "2136": {
+        "name": "跑步",
+        "category": "体育运动",
+        "weight": 0.5
+    },
+    "2137": {
+        "name": "武术",
+        "category": "体育运动",
+        "weight": 1.0
+    },
+    "2138": {
+        "name": "格斗",
+        "category": "体育运动",
+        "weight": 0.5
+    },
+    "2139": {
+        "name": "羽毛球",
+        "category": "体育运动",
+        "weight": 0.5
+    },
+    "2140": {
+        "name": "体育资讯",
+        "category": "体育运动",
+        "weight": 0.2
+    },
+    "2141": {
+        "name": "体育赛事",
+        "category": "体育运动",
+        "weight": 0.5
+    },
+    "2142": {
+        "name": "体育综合",
+        "category": "体育运动",
+        "weight": 0.2
+    },
+    "1024": {
+        "name": "动物 (主分区)",
+        "category": "动物",
+        "weight": 0.3
+    },
+    "2167": {
+        "name": "猫",
+        "category": "动物",
+        "weight": 0.2
+    },
+    "2168": {
+        "name": "狗",
+        "category": "动物",
+        "weight": 0.2
+    },
+    "2169": {
+        "name": "小宠异宠",
+        "category": "动物",
+        "weight": 0.2
+    },
+    "2170": {
+        "name": "野生动物·动物解说科普",
+        "category": "动物",
+        "weight": 1.4444
+    },
+    "2171": {
+        "name": "动物综合·二创",
+        "category": "动物",
+        "weight": 0.1
+    },
+    "1029": {
+        "name": "vlog (主分区)",
+        "category": "vlog",
+        "weight": 0.1
+    },
+    "2194": {
+        "name": "中外生活vlog",
+        "category": "vlog",
+        "weight": 0.1
+    },
+    "2195": {
+        "name": "学生vlog",
+        "category": "vlog",
+        "weight": 0.1
+    },
+    "2196": {
+        "name": "职业vlog",
+        "category": "vlog",
+        "weight": 0.5
+    },
+    "2197": {
+        "name": "其他vlog",
+        "category": "vlog",
+        "weight": 0.1
+    },
+    "1006": {
+        "name": "绘画 (主分区)",
+        "category": "绘画",
+        "weight": 1.8889
+    },
+    "2055": {
+        "name": "二次元绘画",
+        "category": "绘画",
+        "weight": 1.0
+    },
+    "2056": {
+        "name": "非二次元绘画",
+        "category": "绘画",
+        "weight": 3.2222
+    },
+    "2057": {
+        "name": "绘画学习",
+        "category": "绘画",
+        "weight": 1.8889
+    },
+    "2058": {
+        "name": "绘画综合",
+        "category": "绘画",
+        "weight": 1.4444
+    },
+    "1011": {
+        "name": "人工智能 (主分区)",
+        "category": "人工智能",
+        "weight": 4.7778
+    },
+    "2096": {
+        "name": "AI学习",
+        "category": "人工智能",
+        "weight": 4.7778
+    },
+    "2097": {
+        "name": "AI资讯",
+        "category": "人工智能",
+        "weight": 4.5556
+    },
+    "2098": {
+        "name": "AI杂谈",
+        "category": "人工智能",
+        "weight": 4.1111
+    },
+    "1015": {
+        "name": "家装房产 (主分区)",
+        "category": "家装房产",
+        "weight": 0.5
+    },
+    "2120": {
+        "name": "买房租房",
+        "category": "家装房产",
+        "weight": 0.5
+    },
+    "2121": {
+        "name": "家庭装修",
+        "category": "家装房产",
+        "weight": 0.5
+    },
+    "2122": {
+        "name": "家居展示",
+        "category": "家装房产",
+        "weight": 0.2
+    },
+    "2123": {
+        "name": "家用电器",
+        "category": "家装房产",
+        "weight": 1.0
+    },
+    "1016": {
+        "name": "户外潮流 (主分区)",
+        "category": "户外潮流",
+        "weight": 0.2
+    },
+    "2124": {
+        "name": "露营",
+        "category": "户外潮流",
+        "weight": 0.2
+    },
+    "2125": {
+        "name": "徒步",
+        "category": "户外潮流",
+        "weight": 0.5
+    },
+    "2126": {
+        "name": "户外探秘",
+        "category": "户外潮流",
+        "weight": 0.5
+    },
+    "2127": {
+        "name": "户外综合",
+        "category": "户外潮流",
+        "weight": 0.2
+    },
+    "1017": {
+        "name": "健身 (主分区)",
+        "category": "健身",
+        "weight": 0.5
+    },
+    "2128": {
+        "name": "健身科普",
+        "category": "健身",
+        "weight": 1.0
+    },
+    "2129": {
+        "name": "健身跟练教学",
+        "category": "健身",
+        "weight": 0.5
+    },
+    "2130": {
+        "name": "健身记录",
+        "category": "健身",
+        "weight": 0.2
+    },
+    "2131": {
+        "name": "健身身材展示",
+        "category": "健身",
+        "weight": 0.1
+    },
+    "2132": {
+        "name": "健身综合",
+        "category": "健身",
+        "weight": 0.2
+    },
+    "1019": {
+        "name": "手工 (主分区)",
+        "category": "手工",
+        "weight": 1.0
+    },
+    "2143": {
+        "name": "文具手帐",
+        "category": "手工",
+        "weight": 0.2
+    },
+    "2144": {
+        "name": "轻手作",
+        "category": "手工",
+        "weight": 0.5
+    },
+    "2145": {
+        "name": "传统手工艺",
+        "category": "手工",
+        "weight": 1.4444
+    },
+    "2146": {
+        "name": "解压手工",
+        "category": "手工",
+        "weight": 0.1
+    },
+    "2147": {
+        "name": "DIY玩具",
+        "category": "手工",
+        "weight": 1.0
+    },
+    "2148": {
+        "name": "其他手工",
+        "category": "手工",
+        "weight": 0.5
+    },
+    "1022": {
+        "name": "旅游出行 (主分区)",
+        "category": "旅游出行",
+        "weight": 0.5
+    },
+    "2158": {
+        "name": "旅游记录",
+        "category": "旅游出行",
+        "weight": 0.3
+    },
+    "2159": {
+        "name": "旅游攻略",
+        "category": "旅游出行",
+        "weight": 0.3
+    },
+    "2160": {
+        "name": "城市出行",
+        "category": "旅游出行",
+        "weight": 0.3
+    },
+    "2161": {
+        "name": "公共交通",
+        "category": "旅游出行",
+        "weight": 0.5
+    },
+    "1023": {
+        "name": "三农 (主分区)",
+        "category": "三农",
+        "weight": 0.2
+    },
+    "2162": {
+        "name": "农村种植",
+        "category": "三农",
+        "weight": 0.2
+    },
+    "2163": {
+        "name": "赶海捕鱼",
+        "category": "三农",
+        "weight": 0.2
+    },
+    "2164": {
+        "name": "打野采摘",
+        "category": "三农",
+        "weight": 0.2
+    },
+    "2165": {
+        "name": "农业技术",
+        "category": "三农",
+        "weight": 1.0
+    },
+    "2166": {
+        "name": "农村生活",
+        "category": "三农",
+        "weight": 0.1
+    },
+    "1025": {
+        "name": "亲子 (主分区)",
+        "category": "亲子",
+        "weight": 0.1
+    },
+    "2172": {
+        "name": "孕产护理",
+        "category": "亲子",
+        "weight": 0.1
+    },
+    "2173": {
+        "name": "婴幼护理",
+        "category": "亲子",
+        "weight": 0.1
+    },
+    "2174": {
+        "name": "儿童才艺",
+        "category": "亲子",
+        "weight": 0.1
+    },
+    "2175": {
+        "name": "萌娃",
+        "category": "亲子",
+        "weight": 0.1
+    },
+    "2176": {
+        "name": "亲子互动",
+        "category": "亲子",
+        "weight": 0.1
+    },
+    "2177": {
+        "name": "亲子教育",
+        "category": "亲子",
+        "weight": 0.5
+    },
+    "2178": {
+        "name": "亲子综合",
+        "category": "亲子",
+        "weight": 0.1
+    },
+    "1026": {
+        "name": "健康 (主分区)",
+        "category": "健康",
+        "weight": 0.5
+    },
+    "2179": {
+        "name": "健康科普",
+        "category": "健康",
+        "weight": 1.0
+    },
+    "2180": {
+        "name": "养生",
+        "category": "健康",
+        "weight": 0.2
+    },
+    "2181": {
+        "name": "两性知识",
+        "category": "健康",
+        "weight": 0.5
+    },
+    "2182": {
+        "name": "心理健康",
+        "category": "健康",
+        "weight": 1.4444
+    },
+    "2183": {
+        "name": "助眠视频·ASMR",
+        "category": "健康",
+        "weight": 0.1
+    },
+    "2184": {
+        "name": "医疗保健综合",
+        "category": "健康",
+        "weight": 0.5
+    },
+    "1027": {
+        "name": "情感 (主分区)",
+        "category": "情感",
+        "weight": 0.2
+    },
+    "2185": {
+        "name": "家庭关系",
+        "category": "情感",
+        "weight": 0.1
+    },
+    "2186": {
+        "name": "恋爱关系",
+        "category": "情感",
+        "weight": 0.1
+    },
+    "2187": {
+        "name": "人际关系",
+        "category": "情感",
+        "weight": 0.2
+    },
+    "2188": {
+        "name": "自我成长",
+        "category": "情感",
+        "weight": 1.4444
+    },
+    "1030": {
+        "name": "生活兴趣 (主分区)",
+        "category": "生活兴趣",
+        "weight": 0.2
+    },
+    "2198": {
+        "name": "休闲玩乐",
+        "category": "生活兴趣",
+        "weight": 0.1
+    },
+    "2199": {
+        "name": "线下演出",
+        "category": "生活兴趣",
+        "weight": 0.5
+    },
+    "2200": {
+        "name": "文玩文创",
+        "category": "生活兴趣",
+        "weight": 1.0
+    },
+    "2201": {
+        "name": "潮玩玩具",
+        "category": "生活兴趣",
+        "weight": 0.5
+    },
+    "2202": {
+        "name": "兴趣综合",
+        "category": "生活兴趣",
+        "weight": 0.2
+    },
+    "1031": {
+        "name": "生活经验 (主分区)",
+        "category": "生活经验",
+        "weight": 0.5
+    },
+    "2203": {
+        "name": "生活技能",
+        "category": "生活经验",
+        "weight": 0.5
+    },
+    "2204": {
+        "name": "办事流程",
+        "category": "生活经验",
+        "weight": 0.5
+    },
+    "2205": {
+        "name": "婚嫁",
+        "category": "生活经验",
+        "weight": 0.1
+    },
+    "1028": {
+        "name": "神秘学 (主分区)",
+        "category": "神秘学 (未公开)",
+        "weight": 0.5
+    },
+    "2189": {
+        "name": "塔罗占卜",
+        "category": "神秘学 (未公开)",
+        "weight": 0.1
+    },
+    "2190": {
+        "name": "星座占星",
+        "category": "神秘学 (未公开)",
+        "weight": 0.1
+    },
+    "2191": {
+        "name": "传统玄学",
+        "category": "神秘学 (未公开)",
+        "weight": 1.2222
+    },
+    "2192": {
+        "name": "疗愈成长",
+        "category": "神秘学 (未公开)",
+        "weight": 0.5
+    },
+    "2193": {
+        "name": "其他神秘学",
+        "category": "神秘学 (未公开)",
+        "weight": 0.5
+    }
+}

@@ -1,0 +1,400 @@
+import sqlite3
+import json
+import math
+import logging
+import os
+from datetime import datetime
+from abc import ABC, abstractmethod
+from dataclasses import dataclass, field
+from typing import List, Dict, Any, Optional
+
+REPORT_FILE_PATH = "./data/"
+ZONE_CONFIG_PATH = "./config/zone_config.json"
+# 关键词词典配置, 要注意**避免**和 zone_config.json 中的分区名重合 或者 为其子集
+KEY_WORD_CONFIG = {
+            "TIER_1": {
+                "keywords": ["数学", "物理", "算法", "Paper", "源码", "深度学习", "强化学习", "github", "FPGA", "Linux"],
+                "weight": 1.2
+            },
+            "TIER_2": {
+                "keywords": ["ICD", "Verilog", "嵌入式", "Kernel", "内核", "芯片", "架构"],
+                "weight": 0.8
+            },
+            "TIER_3": {
+                "keywords": ["教程", "硬核", "解析", "实战", "笔记"],
+                "weight": 0.6
+            },
+            "TIER_4": {
+                "keywords": ["鬼畜", "二次元", "双12", "双11", "配置推荐", "考研"],
+                "weight": -0.3
+            },
+        }
+DB_PATH = "./data/bilibili_archive.db"
+
+# 配置日志
+logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
+
+# ================= 1. 数据定义层 (Data Definition) =================
+
+@dataclass
+class VideoFeature:
+    """
+    视频特征对象
+    用于解耦 DB 原始数据与算法所需的特征
+    """
+    bvid: str
+    title: str
+    desc: str
+    tname: str
+    duration: int
+    pubdate: int # 暂时没用到
+
+    tid_v2: int # 分区 ID (v2)
+    up_subscribe: Optional[int] = None # 预留字段，UP 主粉丝数（如果需要的话）
+    danmaku: Optional[int] = None    # 预留字段，弹幕数（如果需要的话）
+    reply: Optional[int] = None     # 预留字段，评论数（如果需要的话）
+    
+    # 统计数据
+    view: int = 0
+    coin: int = 0
+    fav: int = 0
+    share: int = 0
+    like: int = 0
+    
+    # 算法打分 (初始为 0)
+    score_quality: float = 0.0    # 质量分 (硬核指数)
+    score_relevance: float = 0.0  # 相关分 (关键词/语义)
+    score_final: float = 0.0      # 最终加权分
+    
+    # 调试信息 (告诉用户为什么推荐这个)
+    debug_info: List[str] = field(default_factory=list)
+
+class AnalyzerConfig:
+    """
+    全局配置类
+    存放权重、阈值、关键词词典，方便后续调整
+    """
+    def __init__(self, zone_config_path=ZONE_CONFIG_PATH):
+        # 硬核指数权重
+        self.WEIGHT_COIN = 0.4
+        self.WEIGHT_FAV = 0.4
+        self.WEIGHT_SHARE = 0.2
+
+        # 关键词词典
+        self.KEYWORD_CONFIG = KEY_WORD_CONFIG
+
+        # 相关性评分权重
+        self.WEIGHT_TITLE = 1.5  # 标题权重最高
+        self.WEIGHT_DESC = 0.3   # 简介权重较低(噪音多)
+        self.WEIGHT_TAG = 0.8    # 标签权重中等
+        
+        self.MIN_DURATION = 60  # 最短 60秒，过滤极端短视频
+
+        # 加载分区权重表
+        self.zone_map = self._load_zones(zone_config_path)
+
+    def _load_zones(self, path):
+        if not os.path.exists(path):
+            print("⚠️ 未找到分区配置文件，所有分区权重默认为 1.0")
+            return {}
+        with open(path, 'r', encoding='utf-8') as f:
+            return json.load(f)
+
+    def get_zone_weight(self, tid_v2: int) -> float:
+        # 查表，查不到则默认权重 1.0
+        # JSON 的 key 是字符串，需要转一下类型
+        zone_info = self.zone_map.get(str(tid_v2)) 
+        if zone_info:
+            return zone_info.get('weight', 1.0)
+        return 1.0
+
+# ================= 2. 核心接口层 (Core Interfaces) =================
+
+class BaseScorer(ABC):
+    """
+    打分器基类 (抽象策略)
+    所有的打分逻辑（规则、向量、神经网络）都必须实现这个接口
+    """
+    @abstractmethod
+    def score(self, video: VideoFeature, config: AnalyzerConfig) -> float:
+        """
+        输入视频特征，输出一个分数
+        """
+        pass
+
+# ================= 3. 算法实现层 (Algorithm Implementation) =================
+
+class HardcoreRuleScorer(BaseScorer):
+    """
+    [v0.1 实现] 基于规则的硬核指数打分器
+    实现方案一的公式
+    """
+    def score(self, video: VideoFeature, config: AnalyzerConfig) -> float:
+        # 防止除以0
+        view_base = max(video.view, 1)
+        
+        # 互动质量分 (分子)
+        interaction_score = (
+            video.coin * config.WEIGHT_COIN + 
+            video.fav * config.WEIGHT_FAV + 
+            video.share * config.WEIGHT_SHARE
+        )
+        
+        # 完播率/密度修正 (分母)
+        # 这里的逻辑是：如果播放量很高但互动很低，分数会极低
+        density_score = interaction_score / view_base * 1000 
+        
+        # 时长奖励 (对数平滑)
+        # log10(100s) = 2, log10(1000s) = 3
+        # 避免超长视频分数无限膨胀
+        duration_factor = math.log10(max(video.duration, 10)) 
+        
+        final_score = density_score * duration_factor
+        
+        # 记录调试信息 (方便之后生成日报)
+        video.debug_info.append(f"HardcoreScore: {final_score:.2f} (Density:{density_score:.2f} * Dur:{duration_factor:.2f})")
+        
+        return final_score
+
+class KeywordRelevanceScorer(BaseScorer):
+    """
+    [v0.1 实现] 基于关键词的领域相关性打分器
+    """
+    def score(self, video: VideoFeature, config: AnalyzerConfig) -> float:
+        score = 1.0 # 基础分
+        hit_words = []
+        
+        # 1. 获取分区权重 (Context Multiplier)
+        # 假设 video 对象里我们已经存了 tid_v2 (如果没有，需要在 DataLoader 里加上)
+        zone_weight = config.get_zone_weight(video.tid_v2)
+        
+        # 2. 文本分层匹配
+        # 这里把 text 转为小写一次，避免重复计算
+        title_lower = video.title.lower()
+        desc_lower = video.desc.lower()
+        
+        # 定义一个内部函数来扫描关键词
+        def scan_keywords(keywords, base_score):
+            local_score = 0
+            for kw in keywords:
+                kw_lower = kw.lower()
+                # 标题命中：得分 * 1.5
+                if kw_lower in title_lower:
+                    local_score += base_score * config.WEIGHT_TITLE
+                    if kw not in hit_words: hit_words.append(f"Title:{kw}")
+                
+                # 简介命中：得分 * 0.3
+                elif kw_lower in desc_lower:
+                    local_score += base_score * config.WEIGHT_DESC
+                    if kw not in hit_words: hit_words.append(f"Desc:{kw}")
+            return local_score
+
+        # 扫描不同等级的词库
+        for tier_name, tier_data in config.KEYWORD_CONFIG.items():
+            
+            # 从 tier_data 字典中解构出 keywords 和 weight
+            keywords = tier_data["keywords"]
+            weight = tier_data["weight"]
+            
+            # 调用您的关键词扫描函数
+            score += scan_keywords(keywords, weight)
+        
+        # 3. 应用分区加权
+        score = max(score, 0)  # 加入黑名单后有减分机制 确保最低分为 0
+        final_score = score * zone_weight
+        
+        z_name = config.zone_map.get(str(video.tid_v2), {}).get('name', '未知')
+        video.debug_info.append(f"Match: {hit_words}" if hit_words else "Match: None")
+        video.debug_info.append(f"Zone: [{z_name}] (x{zone_weight}) -> Raw:{score:.1f} Final:{final_score:.1f}")
+            
+        return final_score
+
+# ================= 4. 数据加载层 (Data Loader) =================
+
+class DataLoader:
+    """
+    负责从 SQLite 读取数据并转换为 VideoFeature 对象
+    """
+    def __init__(self, db_path):
+        self.db_path = db_path
+
+    def load_recent_videos(self, days=7) -> List[VideoFeature]:
+        """加载最近几天的视频"""
+        logging.info(f"Loading videos from {self.db_path}...")
+        conn = sqlite3.connect(self.db_path)
+        conn.row_factory = sqlite3.Row
+        cursor = conn.cursor()
+        
+        # 这里演示加载所有，实际生产中需要加 WHERE collect_time > ...
+        cursor.execute("SELECT * FROM videos")
+        rows = cursor.fetchall()
+        
+        logging.info(f"Fetched {len(rows)} rows from database.")
+
+        videos = []
+        for row in rows:
+            try:
+                # 尝试解析 detail_json，如果为空则解析 raw_data
+                # 优先使用详细数据
+                json_str = row['detail_json'] if row['detail_json'] else row['raw_data']
+                if not json_str: continue
+                
+                raw = json.loads(json_str)
+                
+                # 统一字段提取 (适配不同接口返回的结构差异)
+                # 这里做简单处理，实际可复用 Collector 里的 Normalize 逻辑
+                stat = raw.get('stat', raw) # 有些接口直接在顶层，有些在 stat 层
+                
+                vf = VideoFeature(
+                    bvid=row['bvid'],
+                    title=row['title'],
+                    # desc 可能在 DB 列里，也可能在 JSON 里
+                    desc=row['desc'] if 'desc' in row.keys() and row['desc'] else raw.get('desc', ''),
+                    tname=row['tname'] if row['tname'] else '未知',
+                    duration=row['duration'],
+                    pubdate=row['pubdate'],
+                    view=row['view_count'],
+                    coin=row['coin_count'],
+                    fav=stat.get('favorite', 0), # 注意：List接口通常没有 favorite，只有 Detail 接口有
+                    share=stat.get('share', 0),
+                    like=stat.get('like', 0),
+                    tid_v2=raw.get('tid_v2', 0)  # 新增 tid_v2 字段
+                )
+                videos.append(vf)
+            except Exception as e:
+                logging.warning(f"Skipping video {row['bvid']}: {e}")
+                continue
+                
+        conn.close()
+        logging.info(f"Loaded {len(videos)} valid videos.")
+        return videos
+
+# ================= 5. 控制与流水线 (Controller & Pipeline) =================
+
+class AnalysisPipeline:
+    """
+    分析流水线：组装各个模块
+    """
+    def __init__(self, db_path: str):
+        self.config = AnalyzerConfig()
+        self.loader = DataLoader(db_path)
+        
+        # 注册打分器 (策略列表)
+        # 未来 v0.2 在这里添加 VectorScorer()
+        # 未来 v0.4 在这里添加 NeuralNetworkScorer()
+        self.scorers: List[BaseScorer] = [
+            HardcoreRuleScorer(),
+            KeywordRelevanceScorer()
+        ]
+
+    def run(self, top_k=20) -> List[VideoFeature]:
+        # 1. 加载数据
+        videos = self.loader.load_recent_videos()
+        
+        processed_videos = []
+        
+        # 2. 遍历处理
+        for vid in videos:
+            # 基础过滤
+            if vid.duration < self.config.MIN_DURATION:
+                continue
+            
+            # 3. 执行打分策略
+            # 我们可以独立计算各个分，最后再融合
+            q_score = self.scorers[0].score(vid, self.config) # Hardcore
+            r_score = self.scorers[1].score(vid, self.config) # Keyword
+            
+            vid.score_quality = q_score
+            vid.score_relevance = r_score
+            
+            # 4. 融合公式 (Fusion)
+            # 逻辑：基础分是硬核分，如果相关性高，则大幅加成
+            # (1 + r_score) 确保了即使没有关键词，只要特别硬核也能排前面一点
+            vid.score_final = q_score * (1 + r_score)
+            
+            processed_videos.append(vid)
+            
+        # 5. 排序 (Ranking)
+        # 按 score_final 降序
+        processed_videos.sort(key=lambda x: x.score_final, reverse=True)
+        
+        return processed_videos[:top_k]
+
+    def generate_report(self, videos: List[VideoFeature]):
+        """
+        生成控制台报告，并同步保存为 Markdown 文件
+        """
+        # 1. 准备文件名 (格式: daily_report_2025-12-11.md)
+        today_str = datetime.now().strftime("%Y-%m-%d")
+        filename = os.path.join(REPORT_FILE_PATH, f"daily_report_{today_str}_test.md")
+        
+        # 获取当前时间
+        gen_time = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
+        # 2. 同时写入文件和打印到控制台
+        # encoding='utf-8' 极其重要，防止 Windows 下中文乱码
+        with open(filename, "w", encoding="utf-8") as f:
+            
+            # --- 头部信息 ---
+            title = f"每日精选日报 (Top {len(videos)})"
+            
+            # 控制台输出
+            print(f"\n{'='*20} {title} {'='*20}")
+            
+            # Markdown 写入 (加一个大标题)
+            f.write(f"# 📅 {title}\n")
+            f.write(f"> 生成时间: {gen_time}\n\n")
+            f.write("---\n\n")
+
+            # --- 遍历视频 ---
+            for idx, v in enumerate(videos):
+                # 格式化时长
+                duration_str = f"{int(v.duration/60)}分{v.duration%60}秒"
+                url = f"https://www.bilibili.com/video/{v.bvid}"
+                reasons = ' | '.join(v.debug_info)
+
+                # ===========================
+                # A. 控制台输出 (保持简洁文本)
+                # ===========================
+                print(f"[{idx+1}] {v.title}")
+                print(f"    🔗 {url}")
+                print(f"    📊 最终分: {v.score_final:.2f} (质量: {v.score_quality:.2f} | 相关: {v.score_relevance:.2f})")
+                print(f"    🏷️  分区: {v.tname} | ⏱️ 时长: {duration_str}")
+                print(f"    💡 推荐理由: {reasons}")
+                print("-" * 60)
+
+                # ===========================
+                # B. Markdown 文件写入 (富文本格式)
+                # ===========================
+                # 标题: 设为三级标题，包含超链接
+                f.write(f"### {idx+1}. [{v.title}]({url})\n\n")
+                
+                # 封面图 (可选: 如果你存储了 cover 链接，这里可以用 ![]() 展示，目前先留空)
+                
+                # 核心指标: 使用引用块或列表
+                f.write(f"- **📊 综合评分**: `{v.score_final:.2f}`\n")
+                f.write(f"  - 质量指数: {v.score_quality:.2f}\n")
+                f.write(f"  - 相关系数: {v.score_relevance:.2f}\n")
+                f.write(f"- **🏷️ 基本信息**: `{v.tname}` · {duration_str} · {datetime.fromtimestamp(v.pubdate).strftime('%Y-%m-%d')}\n")
+                
+                # 推荐理由: 使用引用块高亮
+                f.write(f"> 💡 **推荐理由**: {reasons}\n\n")
+                
+                # 快捷链接按钮效果
+                f.write(f"[👉 点击观看视频]({url})\n\n")
+                f.write("---\n\n")
+
+        print(f"\n✅ 报告已生成并保存至: {os.path.abspath(filename)}")
+
+# ================= 入口测试 =================
+
+if __name__ == "__main__":
+    # 假设你的数据库名是 bili_archive.db
+    # 确保路径正确
+    pipeline = AnalysisPipeline(DB_PATH)
+    
+    # 运行分析
+    top_videos = pipeline.run(top_k=50)
+    
+    # 生成报告
+    pipeline.generate_report(top_videos)
