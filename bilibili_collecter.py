@@ -7,6 +7,7 @@ from typing import List, Dict, Optional
 
 # Bilibili API 相关导入
 from bilibili_api import Credential, hot, rank
+from bilibili_api.exceptions.ResponseCodeException import ResponseCodeException
 from bilibili_api.utils.network import Api
 
 DB_PATH = "./data/bilibili_archive.db"
@@ -251,7 +252,11 @@ class VideoStorage:
     #     conn.close()
     #     return results
     
-    def update_video_detail(self, bvid: str, detail_data: Dict):
+    def mark_invalid_video(self, bvid: str):
+        """标记视频为无效"""
+        self.update_field(bvid, "detail_sync_time", 9999999999)
+
+    def update_video_detail(self, bvid: str, data: Dict, detail_data: Dict):
         """
         [核心方法] 将 API 返回的详细数据更新到数据库
         这里定义了 'API 字段' 到 '数据库列' 的映射逻辑
@@ -264,7 +269,7 @@ class VideoStorage:
             # 你的需求：tid, tname, desc, stat, subtitle
             
             # 基础信息
-            tid = detail_data.get('tid', 0)
+            tid = detail_data.get('tid_v2', 0)
             # tname = detail_data.get('tname', '未知')
             desc = detail_data.get('desc', '')
             pic = detail_data.get('pic', '')
@@ -309,7 +314,7 @@ class VideoStorage:
                 view, 
                 coin, 
                 has_subtitle,
-                json.dumps(detail_data, ensure_ascii=False), # 存入完整 JSON
+                json.dumps(data, ensure_ascii=False), # 存入完整 JSON
                 current_time,
                 bvid
             ))
@@ -320,7 +325,7 @@ class VideoStorage:
         finally:
             conn.close()
 
-    def get_videos_needing_detail(self, limit=50) -> List[str]:
+    def get_videos_needing_detail(self, limit=50, moment=int(time.time())) -> List[str]:
         """
         获取需要补全详情的视频
         逻辑：detail_sync_time 为空，或者 source_tag 是列表页来的且没补全过
@@ -328,7 +333,7 @@ class VideoStorage:
         conn = sqlite3.connect(self.db_path)
         cursor = conn.cursor()
         # 查找从未同步过详情的视频
-        cursor.execute("SELECT bvid FROM videos WHERE detail_sync_time IS NULL LIMIT ?", (limit,))
+        cursor.execute("SELECT bvid FROM videos WHERE detail_sync_time < ? OR detail_sync_time IS NULL LIMIT ?", (moment, limit))
         results = [row[0] for row in cursor.fetchall()]
         conn.close()
         return results
@@ -502,12 +507,12 @@ class BiliCollector:
         [新增] 获取视频超详细信息
         API: https://api.bilibili.com/x/web-interface/wbi/view
         """
-        if not self.credential: return None
+        if not self.credential: return [None, None]
         
         # 这是一个查看详情的操作，日志级别可以设低一点
         # print(f"🔍 [API] 获取详情: {bvid} ...") 
         
-        url = "https://api.bilibili.com/x/web-interface/wbi/view"
+        url = "https://api.bilibili.com/x/web-interface/wbi/view/detail"
         try:
             # 根据 info.md，这个接口推荐使用 Wbi 签名
             api = Api(url=url, method="GET", credential=self.credential, wbi=True)
@@ -515,10 +520,11 @@ class BiliCollector:
             
             # 返回整个 data 对象
             data = await api.result
-            return data
+            data_detail = data.get("View", {})
+            return [data, data_detail]
         except Exception as e:
             print(f"❌ 获取详情失败 {bvid}: {e}")
-            return None
+            return [e, None]
     
     # --- 获取每周必看期数列表 ---
     async def _fetch_series_list(self) -> List[Dict]:
@@ -665,12 +671,12 @@ class TaskController:
         print("🤖 === [流程] 全量深度扫描结束 ===\n")
 
     # ================= 维护任务 =================
-    async def run_maintenance(self):
+    async def run_maintenance(self, moment):
         """数据库维护任务: 获取详细数据"""
         print("\n🛠️ === [流程] 开始数据库维护任务 ===")
         
         # 1. 补全缺失数据
-        await self.maintainer.fix_missing_data()
+        await self.maintainer.fix_missing_data(moment=moment)
         
         # 2. 清理无效数据 (示例)
         # self.maintainer.clean_invalid_videos()
@@ -712,7 +718,7 @@ class DBMaintainer:
         except (KeyError, IndexError, TypeError):
             return None # 路径不对或数据不存在
 
-    async def fix_missing_data(self):
+    async def fix_missing_data(self, moment):
         """
         核心任务：扫描并补全缺失数据
         """
@@ -721,7 +727,7 @@ class DBMaintainer:
         
         while True:
             # 1. 每次取 50 个，避免一次性查出太多内存爆炸
-            todo_list = self.storage.get_videos_needing_detail(limit=50)
+            todo_list = self.storage.get_videos_needing_detail(limit=50, moment=moment)
             
             if not todo_list:
                 print("✅ [Maintainer] 所有视频详情已同步完成！")
@@ -731,16 +737,19 @@ class DBMaintainer:
             
             for bvid in todo_list:
                 # 2. 调用 API
-                detail = await self.collector.fetch_video_detail(bvid)
+                data, detail = await self.collector.fetch_video_detail(bvid)
                 
                 if detail:
                     # 3. 存入数据库 (由 Storage 处理映射)
-                    self.storage.update_video_detail(bvid, detail)
+                    self.storage.update_video_detail(bvid, data, detail)
                     print(f"   -> 已补全: {bvid} ({detail.get('tname')})")
-                else:
+                elif isinstance(data, ResponseCodeException):
                     # 如果获取失败（如视频已失效），也要标记一下，防止死循环
                     # 这里简单处理：记录一个空的 detail_json 或错误标记
-                    pass 
+                    
+                    if data.code == -404:
+                        print(f"   -> 无法补全（可能失效）: {bvid} {data}")
+                        self.storage.mark_invalid_video(bvid)
                 
                 # 4. 关键：API限速控制
                 # 详情接口风控较严，建议 1.5秒 - 3秒 一次
@@ -818,6 +827,6 @@ if __name__ == "__main__":
     controller = TaskController()
     # 运行全量扫描
     # asyncio.run(controller.run_comprehensive_scan())
-    # asyncio.run(controller.run_maintenance())
+    asyncio.run(controller.run_maintenance(moment=int(time.time()) - 7200))
     # asyncio.run(controller.run_backfill_job("tname", "raw_data", "tname"))
-    asyncio.run(controller.run_daily_job())
+    # asyncio.run(controller.run_daily_job())

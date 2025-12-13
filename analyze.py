@@ -3,10 +3,12 @@ import json
 import math
 import logging
 import os
+import math
 from datetime import datetime
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from typing import List, Dict, Any, Optional
+from utils import get_value_by_path
 
 REPORT_FILE_PATH = "./data/"
 ZONE_CONFIG_PATH = "./config/zone_config.json"
@@ -53,6 +55,7 @@ class VideoFeature:
     up_subscribe: Optional[int] = None # 预留字段，UP 主粉丝数（如果需要的话）
     danmaku: Optional[int] = None    # 预留字段，弹幕数（如果需要的话）
     reply: Optional[int] = None     # 预留字段，评论数（如果需要的话）
+    tags: Optional[List[str]] = field(default_factory=list)  # 预留字段，视频标签列表
     
     # 统计数据
     view: int = 0
@@ -126,33 +129,91 @@ class BaseScorer(ABC):
 
 class HardcoreRuleScorer(BaseScorer):
     """
-    [v0.1 实现] 基于规则的硬核指数打分器
-    实现方案一的公式
+    [v2.0 升级版] 多维硬核指数打分器
+    融合了互动率、币赞比、绝对热度修正、粉丝杠杆
     """
     def score(self, video: VideoFeature, config: AnalyzerConfig) -> float:
-        # 防止除以0
-        view_base = max(video.view, 1)
-        
-        # 互动质量分 (分子)
-        interaction_score = (
-            video.coin * config.WEIGHT_COIN + 
-            video.fav * config.WEIGHT_FAV + 
-            video.share * config.WEIGHT_SHARE
+        # 1. 数据安全提取 (处理 Optional 为 None 的情况)
+        view = max(video.view, 1) # 防止除以0
+        coin = video.coin
+        fav = video.fav
+        like = max(video.like, 1) # 防止除以0
+        share = video.share
+        danmaku = video.danmaku or 0
+        reply = video.reply or 0
+        fans = video.up_subscribe or 0
+        duration = video.duration
+
+        # --- 维度 A: 基础互动率 (Engagement Rate) ---
+        # 赋予不同行为不同的权重
+        # 弹幕和评论权重较低，因为容易包含噪音；收藏和分享权重最高
+        weighted_interaction = (
+            coin * 0.4 +
+            fav * 0.3 +
+            share * 0.3 +
+            reply * 0.2 +
+            danmaku * 0.1
         )
+        # 基础互动分 (乘以1000是为了让数值好看点)
+        score_engagement = (weighted_interaction / view) * 1000
+
+        # --- 维度 B: 硬核修正 (The Hardcore Ratio) ---
+        # 核心逻辑：币赞比 (Coin/Like)。
+        # 普通视频约为 0.1~0.3，硬核视频通常 > 0.6，甚至 > 1.0
+        coin_like_ratio = coin / like
+        # 设计一个非线性激励：比率越高，加成越猛。上限封顶，防止刷数据
+        hardcore_bonus = 1.0 + min(coin_like_ratio * 1.5, 2.0) 
+
+        # --- 维度 C: 绝对量置信度 (Confidence/Social Proof) ---
+        # 解决“播放量10 投币5”的虚高问题。
+        # 使用 log10(view) 作为乘数。
+        # view=100 -> log=2; view=10000 -> log=4; view=100w -> log=6
+        # 这样既奖励了热门，又不会让热门碾压一切
+        confidence_factor = math.log10(view) if view > 10 else 1.0
+
+        # --- 维度 D: 粉丝杠杆 (Fan Efficiency) ---
+        # 奖励“小号爆款”。
+        # 逻辑：如果 播放量 >> 粉丝数，说明内容极好。
+        # 加上基数 1000 防止粉丝数为 0 或极小导致数值爆炸
+        # fan_efficiency = view / (fans + 1000)
+        # # 归一化一下，限制在一个合理区间 (0.5 ~ 2.0)，避免大 UP 被罚太惨
+        # if fan_efficiency > 5.0: fan_factor = 1.5   # 爆款
+        # elif fan_efficiency > 1.0: fan_factor = 1.2 # 表现良好
+        # elif fan_efficiency < 0.1: fan_factor = 0.8 # 表现拉胯 (大V水视频)
+        # else: fan_factor = 1.0
+
+        # --- 维度 D: 粉丝数 ---
+        # 大 UP 主通常更懂内容运营，粉丝数多的视频更可信
+        fan_factor = 1.0
+        if fans >= 5000000:
+            fan_factor = 1.8
+        elif fans >= 1000000:
+            fan_factor = 1.5
+        elif fans >= 100000:
+            fan_factor = 1.2
+        elif fans <= 10000:
+            fan_factor = 0.8
+
+        # --- 维度 E: 时长奖励 (Duration) ---
+        # 保持原有的对数逻辑，ICD 领域长视频通常更好
+        duration_factor = math.log10(max(duration, 60))
+
+        # ================= 最终公式 =================
+        # 基础分 * 硬核加成 * 绝对量置信度 * 粉丝因子 * 时长因子
+        final_score = score_engagement * hardcore_bonus * confidence_factor * fan_factor * duration_factor
         
-        # 完播率/密度修正 (分母)
-        # 这里的逻辑是：如果播放量很高但互动很低，分数会极低
-        density_score = interaction_score / view_base * 1000 
-        
-        # 时长奖励 (对数平滑)
-        # log10(100s) = 2, log10(1000s) = 3
-        # 避免超长视频分数无限膨胀
-        duration_factor = math.log10(max(video.duration, 10)) 
-        
-        final_score = density_score * duration_factor
-        
-        # 记录调试信息 (方便之后生成日报)
-        video.debug_info.append(f"HardcoreScore: {final_score:.2f} (Density:{density_score:.2f} * Dur:{duration_factor:.2f})")
+        # 归一化/缩放 (可选): 让分数落在一个大概 0~100 的区间，方便人类阅读
+        final_score = final_score / 10.0 
+
+        # 记录详细调试信息
+        video.debug_info.append(
+            f"HardcoreV2: {final_score:.1f} "
+            f"[Engage:{score_engagement:.1f} * "
+            f"Coin/Like:{hardcore_bonus:.1f} * "
+            f"LogView:{confidence_factor:.1f} * "
+            f"FanEff:{fan_factor:.1f}] * "
+            f"DurLog:{duration_factor:.1f}"
+        )
         
         return final_score
 
@@ -240,10 +301,12 @@ class DataLoader:
                 if not json_str: continue
                 
                 raw = json.loads(json_str)
+                stat = raw.get('View', raw) # 有些接口有 data 包裹，有些没有
+                logging.debug(f"fans for {row['bvid']}: {get_value_by_path(raw, "Card.follower", 0)}") # json 分大小写
                 
                 # 统一字段提取 (适配不同接口返回的结构差异)
                 # 这里做简单处理，实际可复用 Collector 里的 Normalize 逻辑
-                stat = raw.get('stat', raw) # 有些接口直接在顶层，有些在 stat 层
+                stat = stat.get('stat', raw) # 有些接口直接在顶层，有些在 stat 层
                 
                 vf = VideoFeature(
                     bvid=row['bvid'],
@@ -258,7 +321,10 @@ class DataLoader:
                     fav=stat.get('favorite', 0), # 注意：List接口通常没有 favorite，只有 Detail 接口有
                     share=stat.get('share', 0),
                     like=stat.get('like', 0),
-                    tid_v2=raw.get('tid_v2', 0)  # 新增 tid_v2 字段
+                    tid_v2=row['tid'],  # 新增 tid_v2 字段
+                    danmaku=stat.get('danmaku', 0),
+                    reply=stat.get('reply', 0),
+                    up_subscribe=get_value_by_path(raw, "Card.follower", 0),
                 )
                 videos.append(vf)
             except Exception as e:
@@ -310,7 +376,7 @@ class AnalysisPipeline:
             # 4. 融合公式 (Fusion)
             # 逻辑：基础分是硬核分，如果相关性高，则大幅加成
             # (1 + r_score) 确保了即使没有关键词，只要特别硬核也能排前面一点
-            vid.score_final = q_score * (1 + r_score)
+            vid.score_final = q_score * r_score
             
             processed_videos.append(vid)
             
