@@ -4,6 +4,7 @@ import math
 import logging
 import os
 import math
+import time
 from datetime import datetime
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
@@ -34,7 +35,7 @@ KEY_WORD_CONFIG = {
 DB_PATH = "./data/bilibili_archive.db"
 
 # 配置日志
-logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
+logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(lineno)d - %(message)s')
 
 # ================= 1. 数据定义层 (Data Definition) =================
 
@@ -275,65 +276,202 @@ class KeywordRelevanceScorer(BaseScorer):
 class DataLoader:
     """
     负责从 SQLite 读取数据并转换为 VideoFeature 对象
+    [重构版] 实现了 ORM 逻辑分离，便于复用
     """
     def __init__(self, db_path):
         self.db_path = db_path
 
-    def load_recent_videos(self, days=7) -> List[VideoFeature]:
-        """加载最近几天的视频"""
-        logging.info(f"Loading videos from {self.db_path}...")
+    # ================= 1. 原子层: 单行解析 (Row Parser) =================
+    
+    def _parse_row_to_feature(self, row: sqlite3.Row) -> Optional[VideoFeature]:
+        """
+        [核心逻辑] 将数据库的一行(Row) 转换为 VideoFeature 对象
+        包含了复杂的 JSON 解析和字段回退逻辑
+        """
+        try:
+            # 1. 优先解析 detail_json (补全后的数据)，其次是 raw_data (原始抓取数据)
+            json_str = row['detail_json'] if row['detail_json'] else row['raw_data']
+            if not json_str: 
+                return None
+            
+            raw = json.loads(json_str)
+            
+            # 2. 统一字段提取 (适配不同接口返回的结构差异)
+            # 有些接口直接在顶层，有些在 stat 层，有些在 View 层
+            # 优先信任 DB 列中的统计数据(如果维护过)，其次是 JSON
+            
+            # 尝试从 JSON 中找到 stats 对象
+            # View 接口通常包裹在 'View' 或 'data' 下，列表接口直接是 item
+            stat = raw.get('stat', raw) 
+            if 'View' in raw: stat = raw['View'].get('stat', raw['View'])
+
+            # 3. 构建对象
+            vf = VideoFeature(
+                bvid=row['bvid'],
+                title=row['title'],
+                # 优先使用 DB 中清洗过的 desc，没有则去 JSON 找
+                desc=row['desc'] if row['desc'] else raw.get('desc', ''),
+                tname=row['tname'] if row['tname'] else '未知',
+                duration=row['duration'],
+                pubdate=row['pubdate'],
+                
+                # 统计数据：DB 中的列通常是最新的（如果运行了 Maintainer）
+                view=row['view_count'],
+                coin=row['coin_count'],
+                
+                # 以下字段可能 DB 列还没建，或者只有 JSON 里有
+                fav=stat.get('favorite', 0),
+                share=stat.get('share', 0),
+                like=stat.get('like', 0),
+                danmaku=stat.get('danmaku', 0),
+                reply=stat.get('reply', 0),
+                
+                # 关键字段
+                tid_v2=row['tid'] if row['tid'] else 0,
+                
+                # 粉丝数通常藏得深，用 safe get
+                up_subscribe=get_value_by_path(raw, "Card.follower", 0) or get_value_by_path(raw, "owner.fans", 0),
+            )
+            
+            # 4. 如果数据库里已经存了分数，也读出来 (用于生成日报)
+            if 'score_final' in row.keys() and row['score_final']:
+                vf.score_final = row['score_final']
+                vf.score_quality = row['score_quality']
+                vf.score_relevance = row['score_relevance']
+                
+            return vf
+
+        except Exception as e:
+            logging.warning(f"⚠️ Parse error for {row['bvid']}: {e}")
+            return None
+
+    # ================= 2. 通用层: SQL 执行器 (Executor) =================
+
+    def _fetch_data(self, sql: str, params: tuple = ()) -> List[VideoFeature]:
+        """
+        [通用方法] 执行 SQL -> 遍历结果 -> 调用 Parser -> 返回列表
+        """
         conn = sqlite3.connect(self.db_path)
         conn.row_factory = sqlite3.Row
         cursor = conn.cursor()
         
-        # 这里演示加载所有，实际生产中需要加 WHERE collect_time > ...
-        cursor.execute("SELECT * FROM videos")
-        rows = cursor.fetchall()
-        
-        logging.info(f"Fetched {len(rows)} rows from database.")
-
         videos = []
-        for row in rows:
-            try:
-                # 尝试解析 detail_json，如果为空则解析 raw_data
-                # 优先使用详细数据
-                json_str = row['detail_json'] if row['detail_json'] else row['raw_data']
-                if not json_str: continue
-                
-                raw = json.loads(json_str)
-                stat = raw.get('View', raw) # 有些接口有 data 包裹，有些没有
-                logging.debug(f"fans for {row['bvid']}: {get_value_by_path(raw, "Card.follower", 0)}") # json 分大小写
-                
-                # 统一字段提取 (适配不同接口返回的结构差异)
-                # 这里做简单处理，实际可复用 Collector 里的 Normalize 逻辑
-                stat = stat.get('stat', raw) # 有些接口直接在顶层，有些在 stat 层
-                
-                vf = VideoFeature(
-                    bvid=row['bvid'],
-                    title=row['title'],
-                    # desc 可能在 DB 列里，也可能在 JSON 里
-                    desc=row['desc'] if 'desc' in row.keys() and row['desc'] else raw.get('desc', ''),
-                    tname=row['tname'] if row['tname'] else '未知',
-                    duration=row['duration'],
-                    pubdate=row['pubdate'],
-                    view=row['view_count'],
-                    coin=row['coin_count'],
-                    fav=stat.get('favorite', 0), # 注意：List接口通常没有 favorite，只有 Detail 接口有
-                    share=stat.get('share', 0),
-                    like=stat.get('like', 0),
-                    tid_v2=row['tid'],  # 新增 tid_v2 字段
-                    danmaku=stat.get('danmaku', 0),
-                    reply=stat.get('reply', 0),
-                    up_subscribe=get_value_by_path(raw, "Card.follower", 0),
-                )
-                videos.append(vf)
-            except Exception as e:
-                logging.warning(f"Skipping video {row['bvid']}: {e}")
-                continue
-                
-        conn.close()
-        logging.info(f"Loaded {len(videos)} valid videos.")
+        try:
+            logging.debug(f"Executing SQL: {sql} | Params: {params}")
+            cursor.execute(sql, params)
+            rows = cursor.fetchall()
+            
+            for row in rows:
+                vf = self._parse_row_to_feature(row)
+                if vf:
+                    videos.append(vf)
+                    
+            logging.info(f"Loaded {len(videos)} videos from DB.")
+        except Exception as e:
+            logging.error(f"DB Query failed: {e}")
+        finally:
+            conn.close()
+            
         return videos
+
+    # ================= 3. 业务层: 具体场景 (Specific Loaders) =================
+    def load_recent_videos(self, limit=50, time_window=int(time.time()) - 3600) -> List[VideoFeature]:
+        """
+        [场景 A] 指定时间
+        加载一定时间内入库的视频
+        """
+        # 这里的逻辑是：找出 一定时间内 的视频，按分数倒序排
+        sql = """
+            SELECT * FROM videos 
+            WHERE collect_time > ? 
+            ORDER BY collect_time DESC 
+            LIMIT ?
+        """
+        return self._fetch_data(sql, (time_window, limit))
+
+    def load_highscore_reportable_videos(self, limit=50) -> List[VideoFeature]:
+        """
+        [场景 B] 日报生成用
+        逻辑：
+        1. 分数必须已计算 (score_final > 0)
+        2. 尚未推送过 (push_status = 0)
+        3. 按分数降序，取前 N 名
+        """
+        sql = """
+            SELECT * FROM videos 
+            WHERE score_final > 0 
+              AND (push_status = 0 OR push_status IS NULL)
+            ORDER BY score_final DESC 
+            LIMIT ?
+        """
+        return self._fetch_data(sql, (limit,))
+
+    def load_toscore_videos(self, batch_size=50) -> List[VideoFeature]:
+        """
+        [场景 C] 增量打分用
+        加载详情已补全(detail_sync_time > 0) 但尚未打分(score_final = 0) 的视频
+        """
+        sql = """
+            SELECT * FROM videos 
+            WHERE detail_sync_time > 0 
+              AND (score_final = 0 OR score_final IS NULL)
+            LIMIT ?
+        """
+        return self._fetch_data(sql, (batch_size,))
+
+    def save_scores(self, video_features: List[VideoFeature]):
+        """
+        [场景 D] 写回分数
+        """
+        if not video_features: return
+        
+        conn = sqlite3.connect(self.db_path)
+        cursor = conn.cursor()
+        try:
+            updates = []
+            current_time = int(datetime.now().timestamp())
+            for v in video_features:
+                updates.append((
+                    v.score_quality,
+                    v.score_relevance,
+                    v.score_final,
+                    v.bvid
+                ))
+            
+            sql = """
+                UPDATE videos 
+                SET score_quality=?, score_relevance=?, score_final=?
+                WHERE bvid=?
+            """
+            cursor.executemany(sql, updates)
+            conn.commit()
+            logging.info(f"💾 Saved scores for {len(updates)} videos.")
+        except Exception as e:
+            logging.error(f"Save scores failed: {e}")
+        finally:
+            conn.close()
+
+    def mark_as_pushed(self, bvids: List[str]):
+        """
+        [场景 E] 状态回写
+        将生成了日报的视频标记为已推送，避免下次重复出现
+        """
+        if not bvids: return
+        
+        conn = sqlite3.connect(self.db_path)
+        cursor = conn.cursor()
+        try:
+            # 批量更新
+            cursor.executemany(
+                "UPDATE videos SET push_status = 1 WHERE bvid = ?", 
+                [(bvid,) for bvid in bvids]
+            )
+            conn.commit()
+            logging.info(f"✅ Marked {len(bvids)} videos as pushed.")
+        except Exception as e:
+            logging.error(f"Mark pushed failed: {e}")
+        finally:
+            conn.close()
 
 # ================= 5. 控制与流水线 (Controller & Pipeline) =================
 
@@ -353,38 +491,102 @@ class AnalysisPipeline:
             KeywordRelevanceScorer()
         ]
 
-    def run(self, top_k=20) -> List[VideoFeature]:
+    def run_external(self, limit=50) -> List[VideoFeature]:
         # 1. 加载数据
-        videos = self.loader.load_recent_videos()
+        videos = self.loader.load_highscore_reportable_videos(limit=limit)
         
-        processed_videos = []
+        if not videos:
+            logging.info("📭 没有满足条件的待推送视频 (可能是分都太低，或者都推过了)")
+            return []
         
         # 2. 遍历处理
         for vid in videos:
+            # 清空旧的 info (如果有的话)
+            vid.debug_info = []
+
             # 基础过滤
             if vid.duration < self.config.MIN_DURATION:
                 continue
             
-            # 3. 执行打分策略
-            # 我们可以独立计算各个分，最后再融合
-            q_score = self.scorers[0].score(vid, self.config) # Hardcore
-            r_score = self.scorers[1].score(vid, self.config) # Keyword
+            # 重新跑一遍策略，仅仅为了填充 debug_info 列表
+            # 注意：这里我们不修改 vid.score_final，以数据库存储的排序为准
+            for scorer in self.scorers:
+                scorer.score(vid, self.config)
             
-            vid.score_quality = q_score
-            vid.score_relevance = r_score
+        # 3. 排序 (Ranking)
+        # 按 score_final 降序
+        videos.sort(key=lambda x: x.score_final, reverse=True)
+        
+        return videos[:]
+
+    def run(self, limit=50) -> List[VideoFeature]:
+        # 1. 加载数据
+        videos = self.loader.load_highscore_reportable_videos(limit=limit)
+        
+        if not videos:
+            logging.info("📭 没有满足条件的待推送视频 (可能是分都太低，或者都推过了)")
+            return []
+        
+        # 2. 遍历处理
+        for vid in videos:
+            # 清空旧的 info (如果有的话)
+            vid.debug_info = []
+
+            # 基础过滤
+            if vid.duration < self.config.MIN_DURATION:
+                continue
             
-            # 4. 融合公式 (Fusion)
-            # 逻辑：基础分是硬核分，如果相关性高，则大幅加成
-            # (1 + r_score) 确保了即使没有关键词，只要特别硬核也能排前面一点
-            vid.score_final = q_score * r_score
+            # 重新跑一遍策略，仅仅为了填充 debug_info 列表
+            # 注意：这里我们不修改 vid.score_final，以数据库存储的排序为准
+            for scorer in self.scorers:
+                scorer.score(vid, self.config)
+            
+        # 3. 排序 (Ranking)
+        # 按 score_final 降序
+        videos.sort(key=lambda x: x.score_final, reverse=True)
+
+        # 4. 渲染：生成 Markdown 文件 (复用之前的逻辑)
+        self.generate_report(videos[:limit])
+
+        # 5. 归档：标记这些视频为“已推送”，防止明天重复推荐
+        # 提取 ID 列表
+        pushed_bvids = [v.bvid for v in videos[:limit]]
+        self.loader.mark_as_pushed(pushed_bvids)
+        
+        return videos[:limit]
+
+    def process_pending_batch(self, batch_size=50) -> int:
+        """
+        [新增] 核心增量处理接口
+        每次调用处理一批，返回处理的数量。
+        外部调度器可以循环调用这个方法，直到返回 0。
+        """
+        # 1. 加载待打分视频
+        videos = self.loader.load_toscore_videos(batch_size)
+        if not videos:
+            return 0
+            
+        logging.info(f"⚙️ Processing batch of {len(videos)} videos...")
+        
+        processed_videos = []
+        for vid in videos:
+            # 2. 执行打分 (复用原有逻辑)
+            # 过滤短视频 (直接给 -1 分或者 0 分，标记为已处理)
+            if vid.duration < self.config.MIN_DURATION:
+                vid.score_final = -1 # 给个极小值，标记已处理
+            else:
+                q = self.scorers[0].score(vid, self.config)
+                r = self.scorers[1].score(vid, self.config)
+                vid.score_quality = q
+                vid.score_relevance = r
+                vid.score_final = q * r
             
             processed_videos.append(vid)
             
-        # 5. 排序 (Ranking)
-        # 按 score_final 降序
-        processed_videos.sort(key=lambda x: x.score_final, reverse=True)
+        # 3. 写回数据库 (持久化)
+        self.loader.save_scores(processed_videos)
         
-        return processed_videos[:top_k]
+        return len(processed_videos)
 
     def generate_report(self, videos: List[VideoFeature]):
         """
@@ -458,9 +660,17 @@ if __name__ == "__main__":
     # 假设你的数据库名是 bili_archive.db
     # 确保路径正确
     pipeline = AnalysisPipeline(DB_PATH)
+
+    while True:
+        # 每次处理 20 个
+        count = pipeline.process_pending_batch(batch_size=20)
+        
+        if count == 0:
+            print("💤 暂时没有新视频需要打分")
+            break
+        else:
+            print(f"✅ 完成了 {count} 个视频的打分，继续...")
+            time.sleep(0.5) # 防止死循环占满 CPU
     
     # 运行分析
-    top_videos = pipeline.run(top_k=50)
-    
-    # 生成报告
-    pipeline.generate_report(top_videos)
+    top_videos = pipeline.run(limit=50)

@@ -63,6 +63,12 @@ class VideoStorage:
             "detail_json": "JSON",
             "detail_sync_time": "INTEGER",
             # "like_count": "INTEGER",
+            "score_final": "REAL",
+            "score_quality": "REAL",
+            "score_relevance": "REAL",
+            # "analysis_time": "INTEGER",
+            "user_feedback": "REAL",
+            "push_status": "REAL",
         }
         
         # 循环检查，缺啥补啥
@@ -73,7 +79,7 @@ class VideoStorage:
                     cursor.execute(f'ALTER TABLE videos ADD COLUMN {col_name} {col_type}')
                 except Exception as e:
                     print(f"⚠️ 添加字段 {col_name} 失败: {e}")
-        
+
         conn.commit()
         conn.close()
 
@@ -232,8 +238,10 @@ class VideoStorage:
         try:
             # 注意：表名和字段名不能参数化，只有值可以
             # 这里为了安全，可以加一个白名单判断 field 是否合法
-            sql = f"UPDATE videos SET {field} = ? WHERE bvid = ?"
-            conn.execute(sql, (value, bvid))
+            sql = f"UPDATE videos SET {field} = ?"
+            conn.execute(sql, (value,))
+            # sql = f"UPDATE videos SET {field} = ? WHERE bvid = ?"
+            # conn.execute(sql, (value, bvid))
             conn.commit()
         except Exception as e:
             print(f"⚠️ DB更新失败 {bvid}: {e}")
@@ -254,7 +262,7 @@ class VideoStorage:
     
     def mark_invalid_video(self, bvid: str):
         """标记视频为无效"""
-        self.update_field(bvid, "detail_sync_time", 9999999999)
+        self.update_field(bvid, "detail_sync_time", -1)
 
     def update_video_detail(self, bvid: str, data: Dict, detail_data: Dict):
         """
@@ -325,10 +333,11 @@ class VideoStorage:
         finally:
             conn.close()
 
-    def get_videos_needing_detail(self, limit=50, moment=int(time.time())) -> List[str]:
+    def get_videos_needing_detail(self, limit=50, moment=-2) -> List[str]:
         """
         获取需要补全详情的视频
         逻辑：detail_sync_time 为空，或者 source_tag 是列表页来的且没补全过
+        moment: 时间戳阈值，早于此时间的都需要更新 (默认为-2 即不考虑时间)
         """
         conn = sqlite3.connect(self.db_path)
         cursor = conn.cursor()
@@ -671,7 +680,7 @@ class TaskController:
         print("🤖 === [流程] 全量深度扫描结束 ===\n")
 
     # ================= 维护任务 =================
-    async def run_maintenance(self, moment):
+    async def run_maintenance(self, moment=int(time.time())):
         """数据库维护任务: 获取详细数据"""
         print("\n🛠️ === [流程] 开始数据库维护任务 ===")
         
@@ -718,9 +727,10 @@ class DBMaintainer:
         except (KeyError, IndexError, TypeError):
             return None # 路径不对或数据不存在
 
-    async def fix_missing_data(self, moment):
+    async def fix_missing_data(self, moment=-2):
         """
         核心任务：扫描并补全缺失数据
+        moment: 时间戳阈值，早于此时间的都需要更新 (默认为-2 即不考虑时间)
         """
         
         print("🔧 [Maintainer] 开始扫描未同步详情的视频...")
@@ -825,8 +835,9 @@ class DBMaintainer:
 # ================= 程序入口测试 =================
 if __name__ == "__main__":
     controller = TaskController()
+    controller.storage.update_field("BV19XmbBxEtv", "push_status", 0)
     # 运行全量扫描
     # asyncio.run(controller.run_comprehensive_scan())
-    asyncio.run(controller.run_maintenance(moment=int(time.time()) - 7200))
+    # asyncio.run(controller.run_maintenance(moment=int(time.time())))
     # asyncio.run(controller.run_backfill_job("tname", "raw_data", "tname"))
     # asyncio.run(controller.run_daily_job())
