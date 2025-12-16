@@ -23,14 +23,14 @@ class BilibiliAdapter(BaseSourceAdapter):
         print("📺 [Bili] 正在采集主页推荐...")
         await self.controller.task_fetch_recommend(count=20)
         # 每次抓完主页顺便补全一下数据是很合理的
-        await self.controller.maintainer.fix_missing_data()
+        # await self.controller.maintainer.fix_missing_data()
 
     async def _collect_hot(self):
         """原子任务：只抓热门和排行"""
         print("🔥 [Bili] 正在采集综合热门与排行榜...")
         await self.controller.task_fetch_hot()
         # 这里还可以加 task_fetch_rank 等
-        await self.controller.maintainer.fix_missing_data()
+        # await self.controller.maintainer.fix_missing_data()
 
     async def _collect_rank(self):
         """原子任务：只抓排行榜"""
@@ -39,8 +39,8 @@ class BilibiliAdapter(BaseSourceAdapter):
         asyncio.sleep(60)
         await self.controller.task_fetch_rank(rank.RankType.Knowledge, "rank_knowledge")
         asyncio.sleep(60)
-        await self.controller.task_fetch_rank(rank.RankType.Documentary, "rank_Documentary")
-        await self.controller.maintainer.fix_missing_data()
+        await self.controller.task_fetch_rank(rank.RankType.All, "rank_all")
+        # await self.controller.maintainer.fix_missing_data()
 
     # === 实现注册接口 (告诉调度层该怎么排班) ===
 
@@ -58,20 +58,20 @@ class BilibiliAdapter(BaseSourceAdapter):
                 id="bili_collect_hot",
                 func=self._collect_hot,
                 trigger="interval",
-                trigger_args={"days": 2} 
+                trigger_args={"hours": 12} 
             ),
             # 任务 3: 排行榜采集 (每 2 天)
             AdapterJobConfig(
                 id="bili_collect_rank",
                 func=self._collect_rank,
                 trigger="interval",
-                trigger_args={"days": 2} 
+                trigger_args={"hours": 13} 
             ),
             AdapterJobConfig(
                 id="bili_analyze",
                 func=self.run_analyze,
                 trigger="interval",
-                trigger_args={"hours": 3} 
+                trigger_args={"hours": 2} 
             ),
         ]
 

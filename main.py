@@ -3,6 +3,7 @@ from datetime import datetime, timedelta
 import logging
 import time
 from apscheduler.schedulers.asyncio import AsyncIOScheduler
+import os
 
 # 引入接口定义
 from interfaces import UnifiedStorage
@@ -12,11 +13,33 @@ from bilibili_adapter import BilibiliAdapter
 from simple_reporter import SimpleReportGenerator
 
 # 配置日志
+# 1. 确保日志目录存在 (可选，是个好习惯)
+log_dir = "./logs"
+if not os.path.exists(log_dir):
+    os.makedirs(log_dir)
+
+log_file_path = os.path.join(log_dir, "scheduler.log")
+
+# 2. 配置 logging
 logging.basicConfig(
     level=logging.INFO, 
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
+    handlers=[
+        # 输出到文件
+        logging.FileHandler(log_file_path, mode='a', encoding='utf-8'),
+        # 输出到终端
+        logging.StreamHandler()
+    ],
+    force=True,
 )
+
+# 2. 【关键】屏蔽第三方库的噪音
+# 将它们的级别设为 WARNING，这样它们的 INFO 日志就不会显示了
+logging.getLogger("httpx").setLevel(logging.WARNING)       # bilibili_api 底层通常用 httpx
+logging.getLogger("asyncio").setLevel(logging.WARNING)
+
 logger = logging.getLogger("Scheduler")
+logger.setLevel(logging.INFO) # 确保你自己的保持 INFO
 
 class SystemScheduler:
     def __init__(self):
@@ -108,7 +131,7 @@ class SystemScheduler:
         self.scheduler.add_job(
             self.job_generate_daily_report, 
             'cron', 
-            hour=20, 
+            hour=8, 
             minute=0, 
             id='system_daily_report'
         )
@@ -117,11 +140,11 @@ class SystemScheduler:
         # -----------------------------------------------------
         # 🛠️ 调试模式: 启动后 5 秒立即执行一次日报生成，方便你查看效果
         # 上线时请注释掉下面这行
-        self.scheduler.add_job(
-            self.job_generate_daily_report, 
-            'date', 
-            run_date=datetime.now() + timedelta(seconds=5)
-        )
+        # self.scheduler.add_job(
+        #     self.job_generate_daily_report, 
+        #     'date', 
+        #     run_date=datetime.now() + timedelta(seconds=5)
+        # )
         # -----------------------------------------------------
         self.scheduler.start()
         

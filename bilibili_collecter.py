@@ -4,6 +4,7 @@ import sqlite3
 import time
 import os
 from typing import List, Dict, Optional
+import logging
 
 # Bilibili API 相关导入
 from bilibili_api import Credential, hot, rank
@@ -11,7 +12,8 @@ from bilibili_api.exceptions.ResponseCodeException import ResponseCodeException
 from bilibili_api.utils.network import Api
 
 DB_PATH = "./data/bilibili_archive.db"
-
+logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(lineno)d - %(message)s')
+logger = logging.getLogger(__name__)
 # ================= 1. 数据存储层 (Storage Layer) =================
 class VideoStorage:
     """
@@ -74,11 +76,11 @@ class VideoStorage:
         # 循环检查，缺啥补啥
         for col_name, col_type in columns_to_add.items():
             if col_name not in existing_columns:
-                print(f"🔧 [DB] 正在为旧表添加新字段: {col_name}...")
+                logger.info(f"🔧 [DB] 正在为旧表添加新字段: {col_name}...")
                 try:
                     cursor.execute(f'ALTER TABLE videos ADD COLUMN {col_name} {col_type}')
                 except Exception as e:
-                    print(f"⚠️ 添加字段 {col_name} 失败: {e}")
+                    logger.error(f"⚠️ 添加字段 {col_name} 失败: {e}")
 
         conn.commit()
         conn.close()
@@ -176,11 +178,11 @@ class VideoStorage:
                 )
                 count += 1
             except Exception as e:
-                print(f"⚠️ 存储单条失败: {clean_data['bvid']} - {e}")
+                logger.error(f"⚠️ 存储单条失败: {clean_data['bvid']} - {e}")
 
         conn.commit()
         conn.close()
-        print(f"💾 [{source_tag}] 入库成功: 更新了 {count} 条视频数据")
+        logger.info(f"💾 [{source_tag}] 入库成功: 更新了 {count} 条视频数据")
 
     # --- 基础 CRUD (Create/Update, Read, Delete) ---
 
@@ -205,7 +207,7 @@ class VideoStorage:
             return [dict(row) for row in rows]
             
         except Exception as e:
-            print(f"❌ 查询失败 ({field}={value}): {e}")
+            logger.error(f"❌ 查询失败 ({field}={value}): {e}")
             return []
         finally:
             conn.close()
@@ -230,7 +232,7 @@ class VideoStorage:
         conn.execute("DELETE FROM videos WHERE bvid = ?", (bvid,))
         conn.commit()
         conn.close()
-        print(f"🗑️ 已删除视频: {bvid}")
+        logger.info(f"🗑️ 已删除视频: {bvid}")
 
     def update_field(self, bvid: str, field: str, value):
         """通用的单字段更新方法"""
@@ -244,7 +246,7 @@ class VideoStorage:
             # conn.execute(sql, (value, bvid))
             conn.commit()
         except Exception as e:
-            print(f"⚠️ DB更新失败 {bvid}: {e}")
+            logger.error(f"⚠️ DB更新失败 {bvid}: {e}")
         finally:
             conn.close()
 
@@ -329,7 +331,7 @@ class VideoStorage:
             conn.commit()
             
         except Exception as e:
-            print(f"⚠️ 更新详情失败 {bvid}: {e}")
+            logger.error(f"⚠️ 更新详情失败 {bvid}: {e}")
         finally:
             conn.close()
 
@@ -344,6 +346,22 @@ class VideoStorage:
         # 查找从未同步过详情的视频
         cursor.execute("SELECT bvid FROM videos WHERE detail_sync_time < ? OR detail_sync_time IS NULL LIMIT ?", (moment, limit))
         results = [row[0] for row in cursor.fetchall()]
+        conn.close()
+        return results
+    
+    def videos_fix_detail(self, moment=0) -> List[str]:
+        """
+        获取需要补全详情的视频
+        逻辑：detail_sync_time 为空，或者 source_tag 是列表页来的且没补全过
+        moment: 时间戳阈值，早于此时间的都需要更新 (默认为-2 即不考虑时间)
+        """
+        conn = sqlite3.connect(self.db_path)
+        cursor = conn.cursor()
+        # 查找从未同步过详情的视频
+        cursor.execute("SELECT bvid FROM videos WHERE detail_sync_time < ? AND detail_json IS NOT NULL", (moment,))
+        results = [row[0] for row in cursor.fetchall()]
+        for i in results:
+            self.update_field(i, "detail_sync_time", int(time.time()))
         conn.close()
         return results
 
@@ -367,7 +385,7 @@ class BiliCollector:
     def _init_credential(self) -> Optional[Credential]:
         """从 Netscape 文件加载 Cookie"""
         if not os.path.exists(self.cookie_path):
-            print(f"❌ 错误: 找不到 Cookie 文件 {self.cookie_path}")
+            logger.error(f"❌ 错误: 找不到 Cookie 文件 {self.cookie_path}")
             return None
 
         cookies = {}
@@ -380,14 +398,14 @@ class BiliCollector:
                     if len(parts) >= 7:
                         cookies[parts[5]] = parts[6]
 
-            print(f"🍪 Cookie 加载成功 ({len(cookies)} 字段)")
+            logger.info(f"🍪 Cookie 加载成功 ({len(cookies)} 字段)")
             return Credential(
                 sessdata=cookies.get("SESSDATA"),
                 bili_jct=cookies.get("bili_jct"),
                 buvid3=cookies.get("buvid3"),
             )
         except Exception as e:
-            print(f"❌ Cookie 解析异常: {e}")
+            logger.error(f"❌ Cookie 解析异常: {e}")
             return None
 
     # --- 1. 首页推荐 ---
@@ -399,7 +417,7 @@ class BiliCollector:
         if not self.credential:
             return []
 
-        print(f"📡 [API] 请求首页推荐，目标 {count} 条...")
+        logger.info(f"📡 [API] 请求首页推荐，目标 {count} 条...")
         url = self.recommend_api_url
         all_items = []
 
@@ -434,7 +452,7 @@ class BiliCollector:
                 await asyncio.sleep(1)
 
             except Exception as e:
-                print(f"❌ 推荐流请求中断: {e}")
+                logger.error(f"❌ 推荐流请求中断: {e}")
                 break
 
         return all_items[:count]
@@ -444,13 +462,13 @@ class BiliCollector:
         """获取综合热门"""
         if not self.credential:
             return []
-        print(f"🔥 [API] 请求综合热门列表...")
+        logger.info(f"🔥 [API] 请求综合热门列表...")
         try:
             # 热门接口比较稳定，直接用库封装
             res = await hot.get_hot_videos()
             return res.get("list", [])
         except Exception as e:
-            print(f"❌ 热门请求失败: {e}")
+            logger.error(f"❌ 热门请求失败: {e}")
             return []
 
     # --- 3. 每周必看 ---
@@ -467,26 +485,26 @@ class BiliCollector:
         
         # 1. 如果没传期数，自动去查最新的一期
         if target_week is None:
-            print("📅 [API] 正在自动查询最新一期 Week Number...")
+            logger.info("📅 [API] 正在自动查询最新一期 Week Number...")
             series_list = await self._fetch_series_list()
             
             if series_list:
                 latest = series_list[0]
                 target_week = latest.get('number') # 获取期数 ID
                 subject = latest.get('subject', '')
-                print(f"✅ 检测到最新一期: 第 {target_week} 期 [{subject}]")
+                logger.info(f"✅ 检测到最新一期: 第 {target_week} 期 [{subject}]")
             else:
-                print("❌ 无法获取期数信息，跳过任务")
+                logger.error("❌ 无法获取期数信息，跳过任务")
                 return []
 
         # 2. 根据期数 ID 获取视频列表
-        print(f"📅 [API] 请求每周必看列表 (Week {target_week})...")
+        logger.info(f"📅 [API] 请求每周必看列表 (Week {target_week})...")
         try:
             # 这里的 week 参数对应 API 里的 number 参数
             data = await hot.get_weekly_hot_videos(week=target_week)
             return data.get("list", [])
         except Exception as e:
-            print(f"❌ 每周必看请求失败: {e}")
+            logger.error(f"❌ 每周必看请求失败: {e}")
             return []
 
     # --- 4. 分区排行榜 ---
@@ -499,7 +517,7 @@ class BiliCollector:
         
         # 获取枚举对应的名称（为了打日志好看）
         type_name = rank_type.name
-        print(f"🏆 [API] 请求排行榜: [{type_name}] ...")
+        logger.info(f"🏆 [API] 请求排行榜: [{type_name}] ...")
         
         try:
             # 根据源码，函数名是 get_rank，参数名是 type_
@@ -507,7 +525,7 @@ class BiliCollector:
             res = await rank.get_rank(type_=rank_type)
             return res.get("list", [])
         except Exception as e:
-            print(f"❌ 排行榜[{type_name}]请求失败: {e}")
+            logger.error(f"❌ 排行榜[{type_name}]请求失败: {e}")
             return []
         
     # --- 5. 获取视频详情 ---
@@ -519,7 +537,7 @@ class BiliCollector:
         if not self.credential: return [None, None]
         
         # 这是一个查看详情的操作，日志级别可以设低一点
-        # print(f"🔍 [API] 获取详情: {bvid} ...") 
+        # logger.info(f"🔍 [API] 获取详情: {bvid} ...") 
         
         url = "https://api.bilibili.com/x/web-interface/wbi/view/detail"
         try:
@@ -532,7 +550,7 @@ class BiliCollector:
             data_detail = data.get("View", {})
             return [data, data_detail]
         except Exception as e:
-            print(f"❌ 获取详情失败 {bvid}: {e}")
+            logger.error(f"❌ 获取详情失败 {bvid}: {e}")
             return [e, None]
     
     # --- 获取每周必看期数列表 ---
@@ -553,8 +571,8 @@ class BiliCollector:
                 raise ValueError("返回数据中缺少 'list' 字段")
             return data.get("list", [])
         except Exception as e:
-            print(f"❌ 获取每周必看期数列表失败: {e}")
-            print("返回数据:", data)
+            logger.error(f"❌ 获取每周必看期数列表失败: {e}")
+            logger.info("返回数据:", data)
             return []
 
     # --- 扩展接口示例 ---
@@ -562,7 +580,7 @@ class BiliCollector:
         """获取每周必看 (示例扩展接口)"""
         if not self.credential:
             return []
-        print(f"📅 [API] 请求每周必看...")
+        logger.info(f"📅 [API] 请求每周必看...")
         try:
             url = "https://api.bilibili.com/x/web-interface/popular/series/one"
             api = Api(url=url, method="GET", credential=self.credential)
@@ -571,7 +589,7 @@ class BiliCollector:
             data = await api.result
             return data.get("list", [])
         except Exception as e:
-            print(f"❌ 每周必看失败: {e}")
+            logger.error(f"❌ 每周必看失败: {e}")
             return []
 
 
@@ -594,33 +612,33 @@ class TaskController:
 
     async def task_fetch_hot(self):
         """原子任务：抓取综合热门"""
-        print("🔥 [Task] 启动: 综合热门采集...")
+        logger.info("🔥 [Task] 启动: 综合热门采集...")
         try:
             hot_videos = await self.collector.fetch_hot_ranking()
             if hot_videos:
                 self.storage.save_batch(hot_videos, source_tag="hot_ranking")
             else:
-                print("⚠️ [Task] 综合热门未获取到数据")
+                logger.warning("⚠️ [Task] 综合热门未获取到数据")
         except Exception as e:
-            print(f"❌ [Task] 综合热门任务挂了: {e}")
+            logger.error(f"❌ [Task] 综合热门任务挂了: {e}")
 
     async def task_fetch_recommend(self, count=15):
         """原子任务：抓取首页推荐"""
-        print(f"📡 [Task] 启动: 首页推荐采集 (目标 {count} 条)...")
+        logger.info(f"📡 [Task] 启动: 首页推荐采集 (目标 {count} 条)...")
         try:
             rec_videos = await self.collector.fetch_home_recommend(count=count)
             if rec_videos:
                 self.storage.save_batch(rec_videos, source_tag="home_feed")
             else:
-                print("⚠️ [Task] 首页推荐未获取到数据")
+                logger.warning("⚠️ [Task] 首页推荐未获取到数据")
         except Exception as e:
-            print(f"❌ [Task] 首页推荐任务挂了: {e}")
+            logger.error(f"❌ [Task] 首页推荐任务挂了: {e}")
 
     async def task_fetch_weekly(self, week_number=None):
         """原子任务：抓取每周必看"""
         # 如果 week_number 为 None，则由 collector 内部自动获取最新一期
         status_str = f"第{week_number}期" if week_number else "最新一期"
-        print(f"📅 [Task] 启动: 每周必看采集 ({status_str})...")
+        logger.info(f"📅 [Task] 启动: 每周必看采集 ({status_str})...")
         try:
             weekly_videos = await self.collector.fetch_weekly_must_watch(week_number=week_number)
             if weekly_videos:
@@ -628,40 +646,40 @@ class TaskController:
                 tag = f"weekly_{week_number}" if week_number else "weekly_must_watch"
                 self.storage.save_batch(weekly_videos, source_tag=tag)
             else:
-                print("⚠️ [Task] 每周必看未获取到数据")
+                logger.warning("⚠️ [Task] 每周必看未获取到数据")
         except Exception as e:
-            print(f"❌ [Task] 每周必看任务挂了: {e}")
+            logger.error(f"❌ [Task] 每周必看任务挂了: {e}")
 
     async def task_fetch_rank(self, rank_type, source_tag):
         """原子任务：抓取指定分区的排行榜"""
         # 获取枚举名称用于日志，例如 'Technology'
         rank_name = rank_type.name 
-        print(f"🏆 [Task] 启动: 排行榜采集 [{rank_name}]...")
+        logger.info(f"🏆 [Task] 启动: 排行榜采集 [{rank_name}]...")
         try:
             rank_videos = await self.collector.fetch_rank_videos(rank_type)
             if rank_videos:
                 self.storage.save_batch(rank_videos, source_tag=source_tag)
             else:
-                print(f"⚠️ [Task] 排行榜[{rank_name}]未获取到数据")
+                logger.warning(f"⚠️ [Task] 排行榜[{rank_name}]未获取到数据")
         except Exception as e:
-            print(f"❌ [Task] 排行榜[{rank_name}]任务挂了: {e}")
+            logger.error(f"❌ [Task] 排行榜[{rank_name}]任务挂了: {e}")
 
     # ================= 组合流程 (Workflows) =================
     # 通过组合原子任务来构建复杂的业务流程
 
     async def run_daily_job(self):
         """示例流程：每日轻量级更新"""
-        print("\n🤖 === [流程] 开始每日轻量任务 ===")
+        logger.info("\n🤖 === [流程] 开始每日轻量任务 ===")
         
         # 即使热门挂了，也不影响推荐的抓取
         await self.task_fetch_hot()
         await self.task_fetch_recommend(count=20)
         
-        print("🤖 === [流程] 每日轻量任务结束 ===\n")
+        logger.info("🤖 === [流程] 每日轻量任务结束 ===\n")
 
     async def run_comprehensive_scan(self):
         """示例流程：全系统深度扫描"""
-        print("\n🤖 === [流程] 开始全量深度扫描 ===")
+        logger.info("\n🤖 === [流程] 开始全量深度扫描 ===")
 
         # 1. 基础流量池
         await self.task_fetch_hot()
@@ -677,12 +695,12 @@ class TaskController:
         await self.task_fetch_rank(rank.RankType.Technology, "rank_technology")
         await self.task_fetch_rank(rank.RankType.Knowledge, "rank_knowledge")
 
-        print("🤖 === [流程] 全量深度扫描结束 ===\n")
+        logger.info("🤖 === [流程] 全量深度扫描结束 ===\n")
 
     # ================= 维护任务 =================
-    async def run_maintenance(self, moment=int(time.time())):
+    async def run_maintenance(self, moment=-2):
         """数据库维护任务: 获取详细数据"""
-        print("\n🛠️ === [流程] 开始数据库维护任务 ===")
+        logger.info("\n🛠️ === [流程] 开始数据库维护任务 ===")
         
         # 1. 补全缺失数据
         await self.maintainer.fix_missing_data(moment=moment)
@@ -690,7 +708,7 @@ class TaskController:
         # 2. 清理无效数据 (示例)
         # self.maintainer.clean_invalid_videos()
         
-        print("🛠️ === [流程] 数据库维护任务结束 ===\n")
+        logger.info("🛠️ === [流程] 数据库维护任务结束 ===\n")
 
     async def run_backfill_job(self, target_column: str, json_source_col: str, json_path: str):
         """数据回填任务"""
@@ -733,17 +751,17 @@ class DBMaintainer:
         moment: 时间戳阈值，早于此时间的都需要更新 (默认为-2 即不考虑时间)
         """
         
-        print("🔧 [Maintainer] 开始扫描未同步详情的视频...")
+        logger.info("🔧 [Maintainer] 开始扫描未同步详情的视频...")
         
         while True:
             # 1. 每次取 50 个，避免一次性查出太多内存爆炸
             todo_list = self.storage.get_videos_needing_detail(limit=50, moment=moment)
             
             if not todo_list:
-                print("✅ [Maintainer] 所有视频详情已同步完成！")
+                logger.info("✅ [Maintainer] 所有视频详情已同步完成！")
                 break
                 
-            print(f"🔧 [Maintainer] 本批次将处理 {len(todo_list)} 个视频...")
+            logger.info(f"🔧 [Maintainer] 本批次将处理 {len(todo_list)} 个视频...")
             
             for bvid in todo_list:
                 # 2. 调用 API
@@ -752,13 +770,13 @@ class DBMaintainer:
                 if detail:
                     # 3. 存入数据库 (由 Storage 处理映射)
                     self.storage.update_video_detail(bvid, data, detail)
-                    print(f"   -> 已补全: {bvid} ({detail.get('tname')})")
+                    logger.info(f"   -> 已补全: {bvid} ({detail.get('tname')})")
                 elif isinstance(data, ResponseCodeException):
                     # 如果获取失败（如视频已失效），也要标记一下，防止死循环
                     # 这里简单处理：记录一个空的 detail_json 或错误标记
                     
                     if data.code == -404:
-                        print(f"   -> 无法补全（可能失效）: {bvid} {data}")
+                        logger.info(f"   -> 无法补全（可能失效）: {bvid} {data}")
                         self.storage.mark_invalid_video(bvid)
                 
                 # 4. 关键：API限速控制
@@ -783,7 +801,7 @@ class DBMaintainer:
         :param json_source_col: 来源列名 ('raw_data' 或 'detail_json')
         :param json_path: JSON 内部路径 (如 'copyright' 或 'stat.share')
         """
-        print(f"🔧 [Maintainer] 开始回填: {json_source_col}.{json_path} -> {target_column}")
+        logger.info(f"🔧 [Maintainer] 开始回填: {json_source_col}.{json_path} -> {target_column}")
         
         conn = sqlite3.connect(self.storage.db_path)
         # 开启 Row 工厂以便通过列名访问
@@ -818,16 +836,16 @@ class DBMaintainer:
 
             # 3. 批量更新 (Batch Update)
             if updates:
-                print(f"   -> 准备更新 {len(updates)} 条数据...")
+                logger.info(f"   -> 准备更新 {len(updates)} 条数据...")
                 # executemany 性能极高
                 cursor.executemany(f"UPDATE videos SET {target_column} = ? WHERE bvid = ?", updates)
                 conn.commit()
-                print(f"✅ 回填完成！")
+                logger.info(f"✅ 回填完成！")
             else:
-                print("⚠️ 没有提取到任何有效数据，未执行更新。")
+                logger.warning("⚠️ 没有提取到任何有效数据，未执行更新。")
                 
         except Exception as e:
-            print(f"❌ 回填失败: {e}")
+            logger.error(f"❌ 回填失败: {e}")
         finally:
             conn.close()
 
@@ -835,7 +853,8 @@ class DBMaintainer:
 # ================= 程序入口测试 =================
 if __name__ == "__main__":
     controller = TaskController()
-    controller.storage.update_field("BV19XmbBxEtv", "push_status", 0)
+    # controller.storage.update_field("BV19XmbBxEtv", "push_status", 0)
+    controller.storage.videos_fix_detail()
     # 运行全量扫描
     # asyncio.run(controller.run_comprehensive_scan())
     # asyncio.run(controller.run_maintenance(moment=int(time.time())))

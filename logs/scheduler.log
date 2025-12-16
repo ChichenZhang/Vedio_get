@@ -1,0 +1,695 @@
+2025-12-14 21:25:12,969 - bilibili_collecter - INFO - 🍪 Cookie 加载成功 (27 字段)
+2025-12-14 21:25:12,971 - Scheduler - INFO - 🚀 全网信息聚合系统正在启动...
+2025-12-14 21:25:12,972 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2025-12-14 21:25:12,972 - Scheduler - INFO -    -> 已注册后台任务: [bili_collect_home]
+2025-12-14 21:25:12,972 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2025-12-14 21:25:12,972 - Scheduler - INFO -    -> 已注册后台任务: [bili_collect_hot]
+2025-12-14 21:25:12,973 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2025-12-14 21:25:12,976 - Scheduler - INFO -    -> 已注册后台任务: [bili_collect_rank]
+2025-12-14 21:25:12,976 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2025-12-14 21:25:12,976 - Scheduler - INFO -    -> 已注册后台任务: [bili_analyze]
+2025-12-14 21:25:12,980 - apscheduler.scheduler - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2025-12-14 21:25:12,980 - Scheduler - INFO -    -> 已注册系统任务: [system_daily_report] (每天 20:00)
+2025-12-14 21:25:12,981 - apscheduler.scheduler - INFO - Added job "BilibiliAdapter._collect_home" to job store "default"
+2025-12-14 21:25:12,981 - apscheduler.scheduler - INFO - Added job "BilibiliAdapter._collect_hot" to job store "default"
+2025-12-14 21:25:12,981 - apscheduler.scheduler - INFO - Added job "BilibiliAdapter._collect_rank" to job store "default"
+2025-12-14 21:25:12,981 - apscheduler.scheduler - INFO - Added job "BilibiliAdapter.run_analyze" to job store "default"
+2025-12-14 21:25:12,982 - apscheduler.scheduler - INFO - Added job "SystemScheduler.job_generate_daily_report" to job store "default"
+2025-12-14 21:25:12,982 - apscheduler.scheduler - INFO - Scheduler started
+2025-12-14 23:25:12,987 - apscheduler.executors.default - INFO - Running job "BilibiliAdapter._collect_home (trigger: interval[2:00:00], next run at: 2025-12-15 01:25:12 +08)" (scheduled at 2025-12-14 23:25:12.972748+08:00)
+2025-12-14 23:25:12,988 - bilibili_collecter - INFO - 📡 [Task] 启动: 首页推荐采集 (目标 20 条)...
+2025-12-14 23:25:12,988 - bilibili_collecter - INFO - 📡 [API] 请求首页推荐，目标 20 条...
+2025-12-14 23:25:16,089 - bilibili_collecter - INFO - 💾 [home_feed] 入库成功: 更新了 20 条视频数据
+2025-12-14 23:25:16,090 - bilibili_collecter - INFO - 🔧 [Maintainer] 开始扫描未同步详情的视频...
+2025-12-14 23:25:16,301 - bilibili_collecter - INFO - 🔧 [Maintainer] 本批次将处理 20 个视频...
+2025-12-14 23:25:16,510 - bilibili_collecter - INFO -    -> 已补全: BV11bmQB3EoT ()
+2025-12-14 23:25:26,816 - bilibili_collecter - INFO -    -> 已补全: BV1aymeBTE2P ()
+2025-12-14 23:25:37,124 - bilibili_collecter - INFO -    -> 已补全: BV13RyMB9Epu ()
+2025-12-14 23:25:47,434 - bilibili_collecter - INFO -    -> 已补全: BV1hUUQBHECS ()
+2025-12-14 23:25:57,727 - bilibili_collecter - INFO -    -> 已补全: BV1uymuBcE6D ()
+2025-12-14 23:26:08,059 - bilibili_collecter - INFO -    -> 已补全: BV13rmuBAEwR ()
+2025-12-14 23:26:18,348 - bilibili_collecter - INFO -    -> 已补全: BV1hRyMB9E6o ()
+2025-12-14 23:26:28,641 - bilibili_collecter - INFO -    -> 已补全: BV1NzUrBmEgJ ()
+2025-12-14 23:26:39,002 - bilibili_collecter - INFO -    -> 已补全: BV1K12kB1E6d ()
+2025-12-14 23:26:49,308 - bilibili_collecter - INFO -    -> 已补全: BV1vz2tBpENM ()
+2025-12-14 23:26:59,695 - bilibili_collecter - INFO -    -> 已补全: BV15XmQBREQ2 ()
+2025-12-14 23:27:09,973 - bilibili_collecter - INFO -    -> 已补全: BV1i2UHB3E53 ()
+2025-12-14 23:27:20,217 - bilibili_collecter - INFO -    -> 已补全: BV12smbB1ER1 ()
+2025-12-14 23:27:30,535 - bilibili_collecter - INFO -    -> 已补全: BV1XNSjBoEfX ()
+2025-12-14 23:27:40,827 - bilibili_collecter - INFO -    -> 已补全: BV1q12eBkEHE ()
+2025-12-14 23:27:51,083 - bilibili_collecter - INFO -    -> 已补全: BV146mqBqEC1 ()
+2025-12-14 23:28:01,401 - bilibili_collecter - INFO -    -> 已补全: BV1JVmZB2Ewy ()
+2025-12-14 23:28:11,651 - bilibili_collecter - INFO -    -> 已补全: BV1ZX24B9Ep7 ()
+2025-12-14 23:28:21,976 - bilibili_collecter - INFO -    -> 已补全: BV1H22LBFEkZ ()
+2025-12-14 23:28:32,282 - bilibili_collecter - INFO -    -> 已补全: BV1RX23BzEsa ()
+2025-12-14 23:28:42,524 - bilibili_collecter - INFO - ✅ [Maintainer] 所有视频详情已同步完成！
+2025-12-14 23:28:42,524 - apscheduler.executors.default - INFO - Job "BilibiliAdapter._collect_home (trigger: interval[2:00:00], next run at: 2025-12-15 01:25:12 +08)" executed successfully
+2025-12-15 00:25:13,001 - apscheduler.executors.default - INFO - Running job "BilibiliAdapter.run_analyze (trigger: interval[3:00:00], next run at: 2025-12-15 03:25:12 +08)" (scheduled at 2025-12-15 00:25:12.976332+08:00)
+2025-12-15 00:25:13,240 - root - INFO - Loaded 20 videos from DB.
+2025-12-15 00:25:13,242 - root - INFO - ⚙️ Processing batch of 20 videos...
+2025-12-15 00:25:13,272 - root - INFO - 💾 Saved scores for 20 videos.
+2025-12-15 00:25:13,495 - root - INFO - Loaded 0 videos from DB.
+2025-12-15 00:25:13,496 - apscheduler.executors.default - INFO - Job "BilibiliAdapter.run_analyze (trigger: interval[3:00:00], next run at: 2025-12-15 03:25:12 +08)" executed successfully
+2025-12-15 01:25:12,993 - apscheduler.executors.default - INFO - Running job "BilibiliAdapter._collect_home (trigger: interval[2:00:00], next run at: 2025-12-15 03:25:12 +08)" (scheduled at 2025-12-15 01:25:12.972748+08:00)
+2025-12-15 01:25:12,994 - bilibili_collecter - INFO - 📡 [Task] 启动: 首页推荐采集 (目标 20 条)...
+2025-12-15 01:25:12,994 - bilibili_collecter - INFO - 📡 [API] 请求首页推荐，目标 20 条...
+2025-12-15 01:25:14,703 - bilibili_collecter - INFO - 💾 [home_feed] 入库成功: 更新了 20 条视频数据
+2025-12-15 01:25:14,704 - bilibili_collecter - INFO - 🔧 [Maintainer] 开始扫描未同步详情的视频...
+2025-12-15 01:25:14,936 - bilibili_collecter - INFO - 🔧 [Maintainer] 本批次将处理 20 个视频...
+2025-12-15 01:25:15,190 - bilibili_collecter - INFO -    -> 已补全: BV1tykkBrEqk ()
+2025-12-15 01:25:25,494 - bilibili_collecter - INFO -    -> 已补全: BV1dYmRBNE9w ()
+2025-12-15 01:25:35,792 - bilibili_collecter - INFO -    -> 已补全: BV19zmRBcEJV ()
+2025-12-15 01:25:46,083 - bilibili_collecter - INFO -    -> 已补全: BV11NmtBzE36 ()
+2025-12-15 01:25:56,524 - bilibili_collecter - INFO -    -> 已补全: BV12rmxBTEWF ()
+2025-12-15 01:26:06,897 - bilibili_collecter - INFO -    -> 已补全: BV165S7B6ENA ()
+2025-12-15 01:26:17,282 - bilibili_collecter - INFO -    -> 已补全: BV1ZrUYBVELy ()
+2025-12-15 01:26:27,657 - bilibili_collecter - INFO -    -> 已补全: BV1CEUSBPEuK ()
+2025-12-15 01:26:37,949 - bilibili_collecter - INFO -    -> 已补全: BV1EcUWBDECq ()
+2025-12-15 01:26:48,278 - bilibili_collecter - INFO -    -> 已补全: BV1yPUFB8ECJ ()
+2025-12-15 01:26:58,594 - bilibili_collecter - INFO -    -> 已补全: BV1TEStBUEf2 ()
+2025-12-15 01:27:08,915 - bilibili_collecter - INFO -    -> 已补全: BV13v2YBhEdA ()
+2025-12-15 01:27:19,194 - bilibili_collecter - INFO -    -> 已补全: BV1on29BhEXc ()
+2025-12-15 01:27:29,480 - bilibili_collecter - INFO -    -> 已补全: BV1qaULB4Ewb ()
+2025-12-15 01:27:39,767 - bilibili_collecter - INFO -    -> 已补全: BV1CP2QBeEWb ()
+2025-12-15 01:27:50,030 - bilibili_collecter - INFO -    -> 已补全: BV1Gd2pBTEid ()
+2025-12-15 01:28:00,350 - bilibili_collecter - INFO -    -> 已补全: BV1UoCaB1Ee1 ()
+2025-12-15 01:28:10,631 - bilibili_collecter - INFO -    -> 已补全: BV18b2SBzEbr ()
+2025-12-15 01:28:20,848 - bilibili_collecter - INFO -    -> 已补全: BV11sUgBdEge ()
+2025-12-15 01:28:31,143 - bilibili_collecter - INFO -    -> 已补全: BV1VU2XBWEXi ()
+2025-12-15 01:28:41,375 - bilibili_collecter - INFO - ✅ [Maintainer] 所有视频详情已同步完成！
+2025-12-15 01:28:41,375 - apscheduler.executors.default - INFO - Job "BilibiliAdapter._collect_home (trigger: interval[2:00:00], next run at: 2025-12-15 03:25:12 +08)" executed successfully
+2025-12-15 03:25:12,973 - apscheduler.executors.default - INFO - Running job "BilibiliAdapter._collect_home (trigger: interval[2:00:00], next run at: 2025-12-15 05:25:12 +08)" (scheduled at 2025-12-15 03:25:12.972748+08:00)
+2025-12-15 03:25:12,974 - bilibili_collecter - INFO - 📡 [Task] 启动: 首页推荐采集 (目标 20 条)...
+2025-12-15 03:25:12,974 - bilibili_collecter - INFO - 📡 [API] 请求首页推荐，目标 20 条...
+2025-12-15 03:25:12,977 - apscheduler.executors.default - INFO - Running job "BilibiliAdapter.run_analyze (trigger: interval[3:00:00], next run at: 2025-12-15 06:25:12 +08)" (scheduled at 2025-12-15 03:25:12.976332+08:00)
+2025-12-15 03:25:13,250 - root - INFO - Loaded 20 videos from DB.
+2025-12-15 03:25:13,252 - root - INFO - ⚙️ Processing batch of 20 videos...
+2025-12-15 03:25:13,289 - root - INFO - 💾 Saved scores for 20 videos.
+2025-12-15 03:25:13,534 - root - INFO - Loaded 0 videos from DB.
+2025-12-15 03:25:13,534 - apscheduler.executors.default - INFO - Job "BilibiliAdapter.run_analyze (trigger: interval[3:00:00], next run at: 2025-12-15 06:25:12 +08)" executed successfully
+2025-12-15 03:25:14,662 - bilibili_collecter - INFO - 💾 [home_feed] 入库成功: 更新了 20 条视频数据
+2025-12-15 03:25:14,662 - bilibili_collecter - INFO - 🔧 [Maintainer] 开始扫描未同步详情的视频...
+2025-12-15 03:25:14,879 - bilibili_collecter - INFO - 🔧 [Maintainer] 本批次将处理 20 个视频...
+2025-12-15 03:25:15,161 - bilibili_collecter - INFO -    -> 已补全: BV1nammBXE7e ()
+2025-12-15 03:25:25,414 - bilibili_collecter - INFO -    -> 已补全: BV17324BXENw ()
+2025-12-15 03:25:35,703 - bilibili_collecter - INFO -    -> 已补全: BV17xUVB9ESA ()
+2025-12-15 03:25:46,023 - bilibili_collecter - INFO -    -> 已补全: BV1jWmqBEE38 ()
+2025-12-15 03:25:56,375 - bilibili_collecter - INFO -    -> 已补全: BV1jNUGBEETE ()
+2025-12-15 03:26:06,603 - bilibili_collecter - INFO -    -> 已补全: BV1ETyGBGE52 ()
+2025-12-15 03:26:16,898 - bilibili_collecter - INFO -    -> 已补全: BV17121BGEaD ()
+2025-12-15 03:26:27,203 - bilibili_collecter - INFO -    -> 已补全: BV1ekm3BgEYo ()
+2025-12-15 03:26:37,511 - bilibili_collecter - INFO -    -> 已补全: BV1PbCeBCExn ()
+2025-12-15 03:26:47,998 - bilibili_collecter - INFO -    -> 已补全: BV1iK2CBcEKd ()
+2025-12-15 03:26:58,254 - bilibili_collecter - INFO -    -> 已补全: BV1ekU7BtEpG ()
+2025-12-15 03:27:08,554 - bilibili_collecter - INFO -    -> 已补全: BV167mqBpEA9 ()
+2025-12-15 03:27:18,855 - bilibili_collecter - INFO -    -> 已补全: BV1VxCgBtEKZ ()
+2025-12-15 03:27:29,115 - bilibili_collecter - INFO -    -> 已补全: BV1d2SEBqEV6 ()
+2025-12-15 03:27:39,397 - bilibili_collecter - INFO -    -> 已补全: BV1FpU4BAERy ()
+2025-12-15 03:27:49,689 - bilibili_collecter - INFO -    -> 已补全: BV1HAUjBKEzT ()
+2025-12-15 03:27:59,954 - bilibili_collecter - INFO -    -> 已补全: BV1qg2sB1EmS ()
+2025-12-15 03:28:10,242 - bilibili_collecter - INFO -    -> 已补全: BV1w9UpBxESj ()
+2025-12-15 03:28:20,435 - bilibili_collecter - INFO -    -> 已补全: BV1okSTB6EEZ ()
+2025-12-15 03:28:30,725 - bilibili_collecter - INFO -    -> 已补全: BV1btUzB7Eor ()
+2025-12-15 03:28:40,948 - bilibili_collecter - INFO - ✅ [Maintainer] 所有视频详情已同步完成！
+2025-12-15 03:28:40,949 - apscheduler.executors.default - INFO - Job "BilibiliAdapter._collect_home (trigger: interval[2:00:00], next run at: 2025-12-15 05:25:12 +08)" executed successfully
+2025-12-15 05:25:12,981 - apscheduler.executors.default - INFO - Running job "BilibiliAdapter._collect_home (trigger: interval[2:00:00], next run at: 2025-12-15 07:25:12 +08)" (scheduled at 2025-12-15 05:25:12.972748+08:00)
+2025-12-15 05:25:12,981 - bilibili_collecter - INFO - 📡 [Task] 启动: 首页推荐采集 (目标 20 条)...
+2025-12-15 05:25:12,982 - bilibili_collecter - INFO - 📡 [API] 请求首页推荐，目标 20 条...
+2025-12-15 05:25:14,699 - bilibili_collecter - INFO - 💾 [home_feed] 入库成功: 更新了 20 条视频数据
+2025-12-15 05:25:14,700 - bilibili_collecter - INFO - 🔧 [Maintainer] 开始扫描未同步详情的视频...
+2025-12-15 05:25:14,947 - bilibili_collecter - INFO - 🔧 [Maintainer] 本批次将处理 20 个视频...
+2025-12-15 05:25:15,197 - bilibili_collecter - INFO -    -> 已补全: BV1UHSEB9E1g ()
+2025-12-15 05:25:25,531 - bilibili_collecter - INFO -    -> 已补全: BV1bzWrz3EWn ()
+2025-12-15 05:25:35,832 - bilibili_collecter - INFO -    -> 已补全: BV1kayJBMEtA ()
+2025-12-15 05:25:46,053 - bilibili_collecter - INFO -    -> 已补全: BV1soULBgEM3 ()
+2025-12-15 05:25:56,492 - bilibili_collecter - INFO -    -> 已补全: BV1fqmiBSE1y ()
+2025-12-15 05:26:06,682 - bilibili_collecter - INFO -    -> 已补全: BV1uamYB4E37 ()
+2025-12-15 05:26:17,136 - bilibili_collecter - INFO -    -> 已补全: BV1o9UzBbEkg ()
+2025-12-15 05:26:27,380 - bilibili_collecter - INFO -    -> 已补全: BV1GaUCBcEHb ()
+2025-12-15 05:26:37,663 - bilibili_collecter - INFO -    -> 已补全: BV1mcSMBtEkR ()
+2025-12-15 05:26:47,969 - bilibili_collecter - INFO -    -> 已补全: BV1MwmEBDEiR ()
+2025-12-15 05:26:58,302 - bilibili_collecter - INFO -    -> 已补全: BV1ZqmmBJEmP ()
+2025-12-15 05:27:08,497 - bilibili_collecter - INFO -    -> 已补全: BV1DJmQB7Es4 ()
+2025-12-15 05:27:18,775 - bilibili_collecter - INFO -    -> 已补全: BV1mFWEzBEGK ()
+2025-12-15 05:27:29,064 - bilibili_collecter - INFO -    -> 已补全: BV1HammBXEAf ()
+2025-12-15 05:27:39,345 - bilibili_collecter - INFO -    -> 已补全: BV1Va2YBYEPN ()
+2025-12-15 05:27:49,649 - bilibili_collecter - INFO -    -> 已补全: BV1qY2xBUEGj ()
+2025-12-15 05:27:59,881 - bilibili_collecter - INFO -    -> 已补全: BV1g3SxB1ExT ()
+2025-12-15 05:28:10,109 - bilibili_collecter - INFO -    -> 已补全: BV1rw2LBFEdr ()
+2025-12-15 05:28:20,398 - bilibili_collecter - INFO -    -> 已补全: BV1H62VBxEsa ()
+2025-12-15 05:28:30,692 - bilibili_collecter - INFO -    -> 已补全: BV1YDUGB2EXN ()
+2025-12-15 05:28:40,924 - bilibili_collecter - INFO - ✅ [Maintainer] 所有视频详情已同步完成！
+2025-12-15 05:28:40,924 - apscheduler.executors.default - INFO - Job "BilibiliAdapter._collect_home (trigger: interval[2:00:00], next run at: 2025-12-15 07:25:12 +08)" executed successfully
+2025-12-15 06:25:12,989 - apscheduler.executors.default - INFO - Running job "BilibiliAdapter.run_analyze (trigger: interval[3:00:00], next run at: 2025-12-15 09:25:12 +08)" (scheduled at 2025-12-15 06:25:12.976332+08:00)
+2025-12-15 06:25:13,279 - root - INFO - Loaded 40 videos from DB.
+2025-12-15 06:25:13,281 - root - INFO - ⚙️ Processing batch of 40 videos...
+2025-12-15 06:25:13,372 - root - INFO - 💾 Saved scores for 40 videos.
+2025-12-15 06:25:13,590 - root - INFO - Loaded 0 videos from DB.
+2025-12-15 06:25:13,591 - apscheduler.executors.default - INFO - Job "BilibiliAdapter.run_analyze (trigger: interval[3:00:00], next run at: 2025-12-15 09:25:12 +08)" executed successfully
+2025-12-15 07:25:12,986 - apscheduler.executors.default - INFO - Running job "BilibiliAdapter._collect_home (trigger: interval[2:00:00], next run at: 2025-12-15 09:25:12 +08)" (scheduled at 2025-12-15 07:25:12.972748+08:00)
+2025-12-15 07:25:12,986 - bilibili_collecter - INFO - 📡 [Task] 启动: 首页推荐采集 (目标 20 条)...
+2025-12-15 07:25:12,987 - bilibili_collecter - INFO - 📡 [API] 请求首页推荐，目标 20 条...
+2025-12-15 07:25:14,703 - bilibili_collecter - INFO - 💾 [home_feed] 入库成功: 更新了 20 条视频数据
+2025-12-15 07:25:14,703 - bilibili_collecter - INFO - 🔧 [Maintainer] 开始扫描未同步详情的视频...
+2025-12-15 07:25:14,933 - bilibili_collecter - INFO - 🔧 [Maintainer] 本批次将处理 20 个视频...
+2025-12-15 07:25:15,129 - bilibili_collecter - INFO -    -> 已补全: BV1cGUaBLEry ()
+2025-12-15 07:25:25,418 - bilibili_collecter - INFO -    -> 已补全: BV1kKCgB3EUd ()
+2025-12-15 07:25:35,672 - bilibili_collecter - INFO -    -> 已补全: BV1JoUaB5Em5 ()
+2025-12-15 07:25:45,924 - bilibili_collecter - INFO -    -> 已补全: BV1Rj2LBSEq4 ()
+2025-12-15 07:25:56,215 - bilibili_collecter - INFO -    -> 已补全: BV1W82CByEMv ()
+2025-12-15 07:26:06,500 - bilibili_collecter - INFO -    -> 已补全: BV1bbmdBoEYS ()
+2025-12-15 07:26:16,808 - bilibili_collecter - INFO -    -> 已补全: BV1WcUEBLEGg ()
+2025-12-15 07:26:27,099 - bilibili_collecter - INFO -    -> 已补全: BV1RYmEBbEBQ ()
+2025-12-15 07:26:37,344 - bilibili_collecter - INFO -    -> 已补全: BV1T6mABzEEF ()
+2025-12-15 07:26:47,642 - bilibili_collecter - INFO -    -> 已补全: BV11PyEBBEcf ()
+2025-12-15 07:26:57,927 - bilibili_collecter - INFO -    -> 已补全: BV1AWSqBKEQk ()
+2025-12-15 07:27:08,204 - bilibili_collecter - INFO -    -> 已补全: BV1UYWzziEJT ()
+2025-12-15 07:27:18,503 - bilibili_collecter - INFO -    -> 已补全: BV1UY1eBoEV5 ()
+2025-12-15 07:27:28,817 - bilibili_collecter - INFO -    -> 已补全: BV1PMm5BcET6 ()
+2025-12-15 07:27:39,088 - bilibili_collecter - INFO -    -> 已补全: BV1D3UMBoEPy ()
+2025-12-15 07:27:49,341 - bilibili_collecter - INFO -    -> 已补全: BV1TkU1BwE2R ()
+2025-12-15 07:27:59,714 - bilibili_collecter - INFO -    -> 已补全: BV13j2aBRE59 ()
+2025-12-15 07:28:10,009 - bilibili_collecter - INFO -    -> 已补全: BV1Zs2HBBEiz ()
+2025-12-15 07:28:20,243 - bilibili_collecter - INFO -    -> 已补全: BV1WyUrB5Edk ()
+2025-12-15 07:28:30,450 - bilibili_collecter - INFO -    -> 已补全: BV1PKCvBEEmH ()
+2025-12-15 07:28:40,710 - bilibili_collecter - INFO - ✅ [Maintainer] 所有视频详情已同步完成！
+2025-12-15 07:28:40,711 - apscheduler.executors.default - INFO - Job "BilibiliAdapter._collect_home (trigger: interval[2:00:00], next run at: 2025-12-15 09:25:12 +08)" executed successfully
+2025-12-15 08:00:00,010 - apscheduler.executors.default - INFO - Running job "SystemScheduler.job_generate_daily_report (trigger: cron[hour='8', minute='0'], next run at: 2025-12-16 08:00:00 +08)" (scheduled at 2025-12-15 08:00:00+08:00)
+2025-12-15 08:00:00,011 - Scheduler - INFO - 📰 [DailyReport] 开始执行日报生成流程...
+2025-12-15 08:00:00,288 - root - INFO - Loaded 10 videos from DB.
+2025-12-15 08:00:00,301 - root - INFO - ✅ Marked 10 videos as pushed.
+2025-12-15 08:00:00,309 - Scheduler - INFO -    -> BilibiliAdapter 贡献了 10 条新内容
+2025-12-15 08:00:00,309 - Scheduler - INFO -    -> 搬运完成，新增入库 10 条。
+2025-12-15 08:00:00,311 - Scheduler - INFO - 📝 [DailyReport] 准备推送 10 条内容...
+2025-12-15 08:00:00,312 - root - INFO - ✅ 日报已生成: E:\File\Project\InfoCollect\Vedio_get\reports\daily_report_2025-12-15.md
+2025-12-15 08:00:00,317 - apscheduler.executors.default - INFO - Job "SystemScheduler.job_generate_daily_report (trigger: cron[hour='8', minute='0'], next run at: 2025-12-16 08:00:00 +08)" executed successfully
+2025-12-15 09:25:12,980 - apscheduler.executors.default - INFO - Running job "BilibiliAdapter._collect_home (trigger: interval[2:00:00], next run at: 2025-12-15 11:25:12 +08)" (scheduled at 2025-12-15 09:25:12.972748+08:00)
+2025-12-15 09:25:12,980 - apscheduler.executors.default - INFO - Running job "BilibiliAdapter.run_analyze (trigger: interval[3:00:00], next run at: 2025-12-15 12:25:12 +08)" (scheduled at 2025-12-15 09:25:12.976332+08:00)
+2025-12-15 09:25:12,981 - bilibili_collecter - INFO - 📡 [Task] 启动: 首页推荐采集 (目标 20 条)...
+2025-12-15 09:25:12,982 - bilibili_collecter - INFO - 📡 [API] 请求首页推荐，目标 20 条...
+2025-12-15 09:25:12,984 - apscheduler.executors.default - INFO - Running job "BilibiliAdapter._collect_hot (trigger: interval[12:00:00], next run at: 2025-12-15 21:25:12 +08)" (scheduled at 2025-12-15 09:25:12.972748+08:00)
+2025-12-15 09:25:12,985 - bilibili_collecter - INFO - 🔥 [Task] 启动: 综合热门采集...
+2025-12-15 09:25:12,985 - bilibili_collecter - INFO - 🔥 [API] 请求综合热门列表...
+2025-12-15 09:25:13,131 - bilibili_collecter - INFO - 💾 [hot_ranking] 入库成功: 更新了 20 条视频数据
+2025-12-15 09:25:13,132 - bilibili_collecter - INFO - 🔧 [Maintainer] 开始扫描未同步详情的视频...
+2025-12-15 09:25:13,266 - root - INFO - Loaded 20 videos from DB.
+2025-12-15 09:25:13,267 - root - INFO - ⚙️ Processing batch of 20 videos...
+2025-12-15 09:25:13,302 - root - INFO - 💾 Saved scores for 20 videos.
+2025-12-15 09:25:13,397 - bilibili_collecter - INFO - 🔧 [Maintainer] 本批次将处理 20 个视频...
+2025-12-15 09:25:13,532 - root - INFO - Loaded 0 videos from DB.
+2025-12-15 09:25:13,554 - apscheduler.executors.default - INFO - Job "BilibiliAdapter.run_analyze (trigger: interval[3:00:00], next run at: 2025-12-15 12:25:12 +08)" executed successfully
+2025-12-15 09:25:13,687 - bilibili_collecter - INFO -    -> 已补全: BV1J5mqBsEjF ()
+2025-12-15 09:25:14,770 - bilibili_collecter - INFO - 💾 [home_feed] 入库成功: 更新了 20 条视频数据
+2025-12-15 09:25:14,770 - bilibili_collecter - INFO - 🔧 [Maintainer] 开始扫描未同步详情的视频...
+2025-12-15 09:25:14,998 - bilibili_collecter - INFO - 🔧 [Maintainer] 本批次将处理 39 个视频...
+2025-12-15 09:25:15,355 - bilibili_collecter - INFO -    -> 已补全: BV1W5mEBkEx3 ()
+2025-12-15 09:25:23,983 - bilibili_collecter - INFO -    -> 已补全: BV1W5mEBkEx3 ()
+2025-12-15 09:25:25,463 - bilibili_collecter - ERROR - ❌ 获取详情失败 BV18pmQBLEbn: 接口返回错误代码：-404，信息：啥都木有。
+{'code': -404, 'message': '啥都木有', 'ttl': 1}
+2025-12-15 09:25:25,464 - bilibili_collecter - INFO -    -> 无法补全（可能失效）: BV18pmQBLEbn 接口返回错误代码：-404，信息：啥都木有。
+{'code': -404, 'message': '啥都木有', 'ttl': 1}
+2025-12-15 09:25:34,105 - bilibili_collecter - ERROR - ❌ 获取详情失败 BV18pmQBLEbn: 接口返回错误代码：-404，信息：啥都木有。
+{'code': -404, 'message': '啥都木有', 'ttl': 1}
+2025-12-15 09:25:34,105 - bilibili_collecter - INFO -    -> 无法补全（可能失效）: BV18pmQBLEbn 接口返回错误代码：-404，信息：啥都木有。
+{'code': -404, 'message': '啥都木有', 'ttl': 1}
+2025-12-15 09:25:37,469 - bilibili_collecter - INFO -    -> 已补全: BV1BCmKBPErf ()
+2025-12-15 09:25:44,854 - bilibili_collecter - INFO -    -> 已补全: BV1BCmKBPErf ()
+2025-12-15 09:25:47,737 - bilibili_collecter - INFO -    -> 已补全: BV1TPmEBJEoH ()
+2025-12-15 09:25:55,123 - bilibili_collecter - INFO -    -> 已补全: BV1TPmEBJEoH ()
+2025-12-15 09:25:58,030 - bilibili_collecter - INFO -    -> 已补全: BV195mQBDEe2 ()
+2025-12-15 09:26:05,440 - bilibili_collecter - INFO -    -> 已补全: BV195mQBDEe2 ()
+2025-12-15 09:26:08,249 - bilibili_collecter - INFO -    -> 已补全: BV1dmm7BcEDA ()
+2025-12-15 09:26:15,731 - bilibili_collecter - INFO -    -> 已补全: BV1dmm7BcEDA ()
+2025-12-15 09:26:18,551 - bilibili_collecter - INFO -    -> 已补全: BV1H2mdBLEqr ()
+2025-12-15 09:26:26,067 - bilibili_collecter - INFO -    -> 已补全: BV1H2mdBLEqr ()
+2025-12-15 09:26:28,766 - bilibili_collecter - INFO -    -> 已补全: BV1KkmqBKE3t ()
+2025-12-15 09:26:36,299 - bilibili_collecter - INFO -    -> 已补全: BV1KkmqBKE3t ()
+2025-12-15 09:26:39,038 - bilibili_collecter - INFO -    -> 已补全: BV1fqmiBSE1y ()
+2025-12-15 09:26:46,603 - bilibili_collecter - INFO -    -> 已补全: BV1fqmiBSE1y ()
+2025-12-15 09:26:49,343 - bilibili_collecter - INFO -    -> 已补全: BV1pzm9BGEgs ()
+2025-12-15 09:26:56,915 - bilibili_collecter - INFO -    -> 已补全: BV1pzm9BGEgs ()
+2025-12-15 09:26:59,695 - bilibili_collecter - INFO -    -> 已补全: BV1fdmqBxER6 ()
+2025-12-15 09:27:07,242 - bilibili_collecter - INFO -    -> 已补全: BV1fdmqBxER6 ()
+2025-12-15 09:27:09,995 - bilibili_collecter - INFO -    -> 已补全: BV1E2mJBzEwD ()
+2025-12-15 09:27:17,501 - bilibili_collecter - INFO -    -> 已补全: BV1E2mJBzEwD ()
+2025-12-15 09:27:20,349 - bilibili_collecter - INFO -    -> 已补全: BV1bzmqBMEyn ()
+2025-12-15 09:27:27,895 - bilibili_collecter - INFO -    -> 已补全: BV1bzmqBMEyn ()
+2025-12-15 09:27:30,599 - bilibili_collecter - INFO -    -> 已补全: BV16EmzB8EU2 ()
+2025-12-15 09:27:38,187 - bilibili_collecter - INFO -    -> 已补全: BV16EmzB8EU2 ()
+2025-12-15 09:27:40,898 - bilibili_collecter - INFO -    -> 已补全: BV1aHm9B9EaP ()
+2025-12-15 09:27:48,489 - bilibili_collecter - INFO -    -> 已补全: BV1aHm9B9EaP ()
+2025-12-15 09:27:51,147 - bilibili_collecter - INFO -    -> 已补全: BV1UbmgBFEbc ()
+2025-12-15 09:27:58,714 - bilibili_collecter - INFO -    -> 已补全: BV1UbmgBFEbc ()
+2025-12-15 09:28:01,429 - bilibili_collecter - INFO -    -> 已补全: BV1femoBGE2R ()
+2025-12-15 09:28:09,003 - bilibili_collecter - INFO -    -> 已补全: BV1femoBGE2R ()
+2025-12-15 09:28:11,619 - bilibili_collecter - INFO -    -> 已补全: BV1JgmvBJE7Z ()
+2025-12-15 09:28:19,305 - bilibili_collecter - INFO -    -> 已补全: BV1JgmvBJE7Z ()
+2025-12-15 09:28:21,893 - bilibili_collecter - INFO -    -> 已补全: BV1hVmSBCESj ()
+2025-12-15 09:28:29,591 - bilibili_collecter - INFO -    -> 已补全: BV1hVmSBCESj ()
+2025-12-15 09:28:32,115 - bilibili_collecter - INFO -    -> 已补全: BV1muUKBnEQj ()
+2025-12-15 09:28:39,830 - bilibili_collecter - INFO - ✅ [Maintainer] 所有视频详情已同步完成！
+2025-12-15 09:28:39,830 - apscheduler.executors.default - INFO - Job "BilibiliAdapter._collect_hot (trigger: interval[12:00:00], next run at: 2025-12-15 21:25:12 +08)" executed successfully
+2025-12-15 09:28:42,410 - bilibili_collecter - INFO -    -> 已补全: BV1JK2mBmE1h ()
+2025-12-15 09:28:52,704 - bilibili_collecter - INFO -    -> 已补全: BV133SjB9E2i ()
+2025-12-15 09:29:02,966 - bilibili_collecter - INFO -    -> 已补全: BV1o32iBCE3x ()
+2025-12-15 09:29:13,290 - bilibili_collecter - INFO -    -> 已补全: BV1wembBzEiS ()
+2025-12-15 09:29:23,608 - bilibili_collecter - INFO -    -> 已补全: BV1moU6BjEKp ()
+2025-12-15 09:29:33,905 - bilibili_collecter - INFO -    -> 已补全: BV1nDmZBnEgd ()
+2025-12-15 09:29:44,183 - bilibili_collecter - INFO -    -> 已补全: BV1jFSjBwEsd ()
+2025-12-15 09:29:54,459 - bilibili_collecter - INFO -    -> 已补全: BV11RSgBFE2F ()
+2025-12-15 09:30:04,746 - bilibili_collecter - INFO -    -> 已补全: BV13D2DB5E93 ()
+2025-12-15 09:30:14,983 - bilibili_collecter - INFO -    -> 已补全: BV13omSB5E4M ()
+2025-12-15 09:30:25,253 - bilibili_collecter - INFO -    -> 已补全: BV1WLkkBhEzr ()
+2025-12-15 09:30:35,543 - bilibili_collecter - INFO -    -> 已补全: BV1Jf4zz8EkE ()
+2025-12-15 09:30:45,797 - bilibili_collecter - INFO -    -> 已补全: BV1sN2hBVEqW ()
+2025-12-15 09:30:56,080 - bilibili_collecter - INFO -    -> 已补全: BV1rYSjBBEr5 ()
+2025-12-15 09:31:06,345 - bilibili_collecter - INFO -    -> 已补全: BV1ShS4BSEUT ()
+2025-12-15 09:31:16,667 - bilibili_collecter - INFO -    -> 已补全: BV1HBUZBpEbU ()
+2025-12-15 09:31:26,942 - bilibili_collecter - INFO -    -> 已补全: BV1gX2XBDEtB ()
+2025-12-15 09:31:37,270 - bilibili_collecter - INFO -    -> 已补全: BV19gm7BxEwq ()
+2025-12-15 09:31:47,499 - bilibili_collecter - INFO -    -> 已补全: BV1MsUABCEGQ ()
+2025-12-15 09:31:57,772 - bilibili_collecter - INFO - ✅ [Maintainer] 所有视频详情已同步完成！
+2025-12-15 09:31:57,772 - apscheduler.executors.default - INFO - Job "BilibiliAdapter._collect_home (trigger: interval[2:00:00], next run at: 2025-12-15 11:25:12 +08)" executed successfully
+2025-12-15 10:25:12,977 - apscheduler.executors.default - INFO - Running job "BilibiliAdapter._collect_rank (trigger: interval[13:00:00], next run at: 2025-12-15 23:25:12 +08)" (scheduled at 2025-12-15 10:25:12.973753+08:00)
+2025-12-15 10:25:12,978 - bilibili_collecter - INFO - 🏆 [Task] 启动: 排行榜采集 [Technology]...
+2025-12-15 10:25:12,978 - bilibili_collecter - INFO - 🏆 [API] 请求排行榜: [Technology] ...
+2025-12-15 10:25:13,284 - bilibili_collecter - INFO - 💾 [rank_technology] 入库成功: 更新了 100 条视频数据
+2025-12-15 10:25:13,286 - bilibili_collecter - INFO - 🏆 [Task] 启动: 排行榜采集 [Knowledge]...
+2025-12-15 10:25:13,286 - bilibili_collecter - INFO - 🏆 [API] 请求排行榜: [Knowledge] ...
+2025-12-15 10:25:13,440 - bilibili_collecter - INFO - 💾 [rank_knowledge] 入库成功: 更新了 100 条视频数据
+2025-12-15 10:25:13,440 - bilibili_collecter - INFO - 🏆 [Task] 启动: 排行榜采集 [All]...
+2025-12-15 10:25:13,441 - bilibili_collecter - INFO - 🏆 [API] 请求排行榜: [All] ...
+2025-12-15 10:25:13,570 - bilibili_collecter - INFO - 💾 [rank_all] 入库成功: 更新了 100 条视频数据
+2025-12-15 10:25:13,570 - bilibili_collecter - INFO - 🔧 [Maintainer] 开始扫描未同步详情的视频...
+2025-12-15 10:25:13,767 - bilibili_collecter - INFO - 🔧 [Maintainer] 本批次将处理 50 个视频...
+2025-12-15 10:25:13,980 - bilibili_collecter - INFO -    -> 已补全: BV1pYm7B6EKU ()
+2025-12-15 10:25:24,289 - bilibili_collecter - INFO -    -> 已补全: BV13zmTBdEPB ()
+2025-12-15 10:25:34,625 - bilibili_collecter - INFO -    -> 已补全: BV1u92DBGEa4 ()
+2025-12-15 10:25:44,917 - bilibili_collecter - INFO -    -> 已补全: BV1VXmbB4EnB ()
+2025-12-15 10:25:55,245 - bilibili_collecter - INFO -    -> 已补全: BV1mkmjB1Ecm ()
+2025-12-15 10:26:05,526 - bilibili_collecter - INFO -    -> 已补全: BV1hx2LBCEaY ()
+2025-12-15 10:26:15,830 - bilibili_collecter - INFO -    -> 已补全: BV1CYmMBUEdo ()
+2025-12-15 10:26:26,153 - bilibili_collecter - INFO -    -> 已补全: BV1CCmgBDEwp ()
+2025-12-15 10:26:36,398 - bilibili_collecter - INFO -    -> 已补全: BV1V6m3BrE1k ()
+2025-12-15 10:26:46,692 - bilibili_collecter - INFO -    -> 已补全: BV1UbmgBFEJQ ()
+2025-12-15 10:26:57,008 - bilibili_collecter - INFO -    -> 已补全: BV14z2QB6EF1 ()
+2025-12-15 10:27:07,479 - bilibili_collecter - INFO -    -> 已补全: BV1fZm5BdEiN ()
+2025-12-15 10:27:17,802 - bilibili_collecter - INFO -    -> 已补全: BV1rZmEBGEsd ()
+2025-12-15 10:27:28,118 - bilibili_collecter - INFO -    -> 已补全: BV1ExmuBVEQV ()
+2025-12-15 10:27:38,446 - bilibili_collecter - INFO -    -> 已补全: BV1rBmSB4E3r ()
+2025-12-15 10:27:48,761 - bilibili_collecter - INFO -    -> 已补全: BV1PZmXB3ETd ()
+2025-12-15 10:27:59,060 - bilibili_collecter - INFO -    -> 已补全: BV1GXm7BoEkQ ()
+2025-12-15 10:28:09,328 - bilibili_collecter - INFO -    -> 已补全: BV1rNmHBLEN1 ()
+2025-12-15 10:28:19,610 - bilibili_collecter - INFO -    -> 已补全: BV1YE2LBEEfe ()
+2025-12-15 10:28:29,918 - bilibili_collecter - INFO -    -> 已补全: BV1SR2DB6EGT ()
+2025-12-15 10:28:40,169 - bilibili_collecter - INFO -    -> 已补全: BV1xRmuBWEJZ ()
+2025-12-15 10:28:50,418 - bilibili_collecter - INFO -    -> 已补全: BV1Pe2sBFEym ()
+2025-12-15 10:29:00,646 - bilibili_collecter - INFO -    -> 已补全: BV16Em8BBEDz ()
+2025-12-15 10:29:10,926 - bilibili_collecter - INFO -    -> 已补全: BV1dmmbBfEcA ()
+2025-12-15 10:29:21,289 - bilibili_collecter - INFO -    -> 已补全: BV1cEmDBFEb2 ()
+2025-12-15 10:29:31,579 - bilibili_collecter - INFO -    -> 已补全: BV12nmiBhE85 ()
+2025-12-15 10:29:41,864 - bilibili_collecter - INFO -    -> 已补全: BV1PwSiBaExu ()
+2025-12-15 10:29:52,194 - bilibili_collecter - INFO -    -> 已补全: BV1himqBgEsm ()
+2025-12-15 10:30:02,454 - bilibili_collecter - INFO -    -> 已补全: BV1tf28B7Ega ()
+2025-12-15 10:30:12,906 - bilibili_collecter - INFO -    -> 已补全: BV1CKmxBcEGC ()
+2025-12-15 10:30:23,123 - bilibili_collecter - INFO -    -> 已补全: BV14B27BVEHh ()
+2025-12-15 10:30:33,437 - bilibili_collecter - INFO -    -> 已补全: BV1uJmKBDEdd ()
+2025-12-15 10:30:43,770 - bilibili_collecter - INFO -    -> 已补全: BV13R2XBJEch ()
+2025-12-15 10:30:54,080 - bilibili_collecter - INFO -    -> 已补全: BV1YVmQBHEUz ()
+2025-12-15 10:31:04,391 - bilibili_collecter - INFO -    -> 已补全: BV1QMSjBREzr ()
+2025-12-15 10:31:14,693 - bilibili_collecter - INFO -    -> 已补全: BV1e7m9B4EYa ()
+2025-12-15 10:31:25,001 - bilibili_collecter - INFO -    -> 已补全: BV1o7m2BVENh ()
+2025-12-15 10:31:35,315 - bilibili_collecter - INFO -    -> 已补全: BV1T1mTBQEBj ()
+2025-12-15 10:31:45,635 - bilibili_collecter - INFO -    -> 已补全: BV1tUmEBJE4W ()
+2025-12-15 10:31:55,923 - bilibili_collecter - INFO -    -> 已补全: BV1rRmjBiEiq ()
+2025-12-15 10:32:06,195 - bilibili_collecter - INFO -    -> 已补全: BV1q5mdBTEiP ()
+2025-12-15 10:32:16,391 - bilibili_collecter - INFO -    -> 已补全: BV1zYmwBsEfR ()
+2025-12-15 10:32:26,716 - bilibili_collecter - INFO -    -> 已补全: BV1Kxm7B5EDa ()
+2025-12-15 10:32:37,042 - bilibili_collecter - INFO -    -> 已补全: BV11HmmB8ESU ()
+2025-12-15 10:32:47,280 - bilibili_collecter - INFO -    -> 已补全: BV1iRmJBPEM1 ()
+2025-12-15 10:32:57,542 - bilibili_collecter - INFO -    -> 已补全: BV13j2eBYEii ()
+2025-12-15 10:33:07,787 - bilibili_collecter - INFO -    -> 已补全: BV1S3mwBzEfK ()
+2025-12-15 10:33:18,094 - bilibili_collecter - INFO -    -> 已补全: BV1samQBuEXB ()
+2025-12-15 10:33:28,330 - bilibili_collecter - INFO -    -> 已补全: BV1LZSeBLEUe ()
+2025-12-15 10:33:38,608 - bilibili_collecter - INFO -    -> 已补全: BV1yXmEB1EK2 ()
+2025-12-15 10:33:48,817 - bilibili_collecter - INFO - 🔧 [Maintainer] 本批次将处理 50 个视频...
+2025-12-15 10:33:49,212 - bilibili_collecter - INFO -    -> 已补全: BV127miBYEUm ()
+2025-12-15 10:33:59,638 - bilibili_collecter - INFO -    -> 已补全: BV1xsmSBKEBo ()
+2025-12-15 10:34:09,963 - bilibili_collecter - INFO -    -> 已补全: BV1fEmjBcE6T ()
+2025-12-15 10:34:20,305 - bilibili_collecter - INFO -    -> 已补全: BV1UWmMBRE5Y ()
+2025-12-15 10:34:30,634 - bilibili_collecter - INFO -    -> 已补全: BV18zmTBdEre ()
+2025-12-15 10:34:40,926 - bilibili_collecter - INFO -    -> 已补全: BV1sbm7BVEQy ()
+2025-12-15 10:34:51,246 - bilibili_collecter - INFO -    -> 已补全: BV1TkmjB1ECM ()
+2025-12-15 10:35:01,566 - bilibili_collecter - INFO -    -> 已补全: BV1DomKBsE9G ()
+2025-12-15 10:35:11,786 - bilibili_collecter - INFO -    -> 已补全: BV1Ai2sBZE62 ()
+2025-12-15 10:35:22,070 - bilibili_collecter - INFO -    -> 已补全: BV1MwSJBtE2e ()
+2025-12-15 10:35:32,250 - bilibili_collecter - INFO -    -> 已补全: BV1NTS6ByE8r ()
+2025-12-15 10:35:42,534 - bilibili_collecter - INFO -    -> 已补全: BV1UgSWBqEHY ()
+2025-12-15 10:35:52,877 - bilibili_collecter - INFO -    -> 已补全: BV15imuBiEm1 ()
+2025-12-15 10:36:03,200 - bilibili_collecter - INFO -    -> 已补全: BV1txm7BjEW8 ()
+2025-12-15 10:36:13,510 - bilibili_collecter - INFO -    -> 已补全: BV1dUm7B8Eod ()
+2025-12-15 10:36:23,817 - bilibili_collecter - INFO -    -> 已补全: BV1CXmEB1EoW ()
+2025-12-15 10:36:34,127 - bilibili_collecter - INFO -    -> 已补全: BV1YMmmBuEzQ ()
+2025-12-15 10:36:44,462 - bilibili_collecter - INFO -    -> 已补全: BV1zpmEBTEPi ()
+2025-12-15 10:36:54,764 - bilibili_collecter - INFO -    -> 已补全: BV1gmmRBdE17 ()
+2025-12-15 10:37:05,040 - bilibili_collecter - INFO -    -> 已补全: BV1esmZBMEPo ()
+2025-12-15 10:37:15,344 - bilibili_collecter - INFO -    -> 已补全: BV1va2WBrEkR ()
+2025-12-15 10:37:25,623 - bilibili_collecter - INFO -    -> 已补全: BV1UL2DBMEWq ()
+2025-12-15 10:37:35,930 - bilibili_collecter - INFO -    -> 已补全: BV1JUm9BKEAY ()
+2025-12-15 10:37:46,242 - bilibili_collecter - INFO -    -> 已补全: BV1F4mRBgEnS ()
+2025-12-15 10:37:56,557 - bilibili_collecter - INFO -    -> 已补全: BV1VFmpBBEEB ()
+2025-12-15 10:38:06,890 - bilibili_collecter - INFO -    -> 已补全: BV1Lnm2BGEnP ()
+2025-12-15 10:38:17,214 - bilibili_collecter - INFO -    -> 已补全: BV1ncmMBrEh4 ()
+2025-12-15 10:38:27,507 - bilibili_collecter - INFO -    -> 已补全: BV11qmgB9ETK ()
+2025-12-15 10:38:37,816 - bilibili_collecter - INFO -    -> 已补全: BV1d8mEBhEox ()
+2025-12-15 10:38:48,153 - bilibili_collecter - INFO -    -> 已补全: BV151mLB9EmV ()
+2025-12-15 10:38:58,337 - bilibili_collecter - INFO -    -> 已补全: BV1ehmtBQE2x ()
+2025-12-15 10:39:08,678 - bilibili_collecter - INFO -    -> 已补全: BV19tm5BjEJ4 ()
+2025-12-15 10:39:18,939 - bilibili_collecter - INFO -    -> 已补全: BV1RymsBLEqd ()
+2025-12-15 10:39:29,182 - bilibili_collecter - INFO -    -> 已补全: BV15pm5BDEsM ()
+2025-12-15 10:39:39,464 - bilibili_collecter - INFO -    -> 已补全: BV1ACmcBfEky ()
+2025-12-15 10:39:49,722 - bilibili_collecter - INFO -    -> 已补全: BV1t6S7BXECK ()
+2025-12-15 10:40:00,034 - bilibili_collecter - INFO -    -> 已补全: BV1wcmgBJEH2 ()
+2025-12-15 10:40:10,385 - bilibili_collecter - INFO -    -> 已补全: BV13fmQBDEwq ()
+2025-12-15 10:40:20,694 - bilibili_collecter - INFO -    -> 已补全: BV1K8mbBGEFq ()
+2025-12-15 10:40:31,032 - bilibili_collecter - INFO -    -> 已补全: BV1DnmMBoEPv ()
+2025-12-15 10:40:41,245 - bilibili_collecter - INFO -    -> 已补全: BV1sn2zBNErr ()
+2025-12-15 10:40:51,560 - bilibili_collecter - INFO -    -> 已补全: BV1JE2kBPEg2 ()
+2025-12-15 10:41:01,816 - bilibili_collecter - INFO -    -> 已补全: BV12T2WBZEbS ()
+2025-12-15 10:41:12,137 - bilibili_collecter - INFO -    -> 已补全: BV1v2mmBVEF9 ()
+2025-12-15 10:41:22,451 - bilibili_collecter - INFO -    -> 已补全: BV1aZmMBaEBx ()
+2025-12-15 10:41:32,762 - bilibili_collecter - INFO -    -> 已补全: BV1mE2DBKEi7 ()
+2025-12-15 10:41:43,060 - bilibili_collecter - INFO -    -> 已补全: BV1vKmbBZEQo ()
+2025-12-15 10:41:53,374 - bilibili_collecter - INFO -    -> 已补全: BV1WsmmBtErU ()
+2025-12-15 10:42:03,688 - bilibili_collecter - INFO -    -> 已补全: BV1NQmTBmEj5 ()
+2025-12-15 10:42:14,004 - bilibili_collecter - INFO -    -> 已补全: BV1dmm7BcE1t ()
+2025-12-15 10:42:24,244 - bilibili_collecter - INFO - 🔧 [Maintainer] 本批次将处理 50 个视频...
+2025-12-15 10:42:24,516 - bilibili_collecter - INFO -    -> 已补全: BV1TsmbB1E7P ()
+2025-12-15 10:42:34,840 - bilibili_collecter - INFO -    -> 已补全: BV1N1mqBPEAP ()
+2025-12-15 10:42:45,146 - bilibili_collecter - INFO -    -> 已补全: BV1cCmgBDEy8 ()
+2025-12-15 10:42:55,460 - bilibili_collecter - INFO -    -> 已补全: BV1WYmQBBEGu ()
+2025-12-15 10:43:05,826 - bilibili_collecter - INFO -    -> 已补全: BV1PMm5BcET6 ()
+2025-12-15 10:43:16,129 - bilibili_collecter - INFO -    -> 已补全: BV1Mg2jBCEx4 ()
+2025-12-15 10:43:26,452 - bilibili_collecter - INFO -    -> 已补全: BV1kzmMByEif ()
+2025-12-15 10:43:36,754 - bilibili_collecter - INFO -    -> 已补全: BV1jRm9BwE2M ()
+2025-12-15 10:43:47,032 - bilibili_collecter - INFO -    -> 已补全: BV1KKmDBMEjw ()
+2025-12-15 10:43:57,345 - bilibili_collecter - INFO -    -> 已补全: BV1HzmQBeEse ()
+2025-12-15 10:44:07,660 - bilibili_collecter - INFO -    -> 已补全: BV1vNm4BDEKC ()
+2025-12-15 10:44:18,043 - bilibili_collecter - INFO -    -> 已补全: BV1w8msBdEry ()
+2025-12-15 10:44:28,352 - bilibili_collecter - INFO -    -> 已补全: BV1Him7BBEQf ()
+2025-12-15 10:44:38,709 - bilibili_collecter - INFO -    -> 已补全: BV1HcmgBJE9G ()
+2025-12-15 10:44:49,023 - bilibili_collecter - INFO -    -> 已补全: BV15GmMBPEUm ()
+2025-12-15 10:44:59,275 - bilibili_collecter - INFO -    -> 已补全: BV1RYmEB8EKC ()
+2025-12-15 10:45:09,585 - bilibili_collecter - INFO -    -> 已补全: BV1ZbmXBFEod ()
+2025-12-15 10:45:19,916 - bilibili_collecter - INFO -    -> 已补全: BV1pvm7BuERW ()
+2025-12-15 10:45:30,211 - bilibili_collecter - INFO -    -> 已补全: BV1jjmgBuEKr ()
+2025-12-15 10:45:40,539 - bilibili_collecter - INFO -    -> 已补全: BV1qLmdBiE31 ()
+2025-12-15 10:45:50,823 - bilibili_collecter - INFO -    -> 已补全: BV1eemXBoEN6 ()
+2025-12-15 10:46:01,096 - bilibili_collecter - INFO -    -> 已补全: BV1UR2EBnE4n ()
+2025-12-15 10:46:11,400 - bilibili_collecter - INFO -    -> 已补全: BV1t2mXBUEBj ()
+2025-12-15 10:46:21,703 - bilibili_collecter - INFO -    -> 已补全: BV1MNmEBUE5j ()
+2025-12-15 10:46:32,023 - bilibili_collecter - INFO -    -> 已补全: BV1PFmGBfEfE ()
+2025-12-15 10:46:42,315 - bilibili_collecter - INFO -    -> 已补全: BV1QEm9BdE2Z ()
+2025-12-15 10:46:52,555 - bilibili_collecter - INFO -    -> 已补全: BV1pim7BBEvt ()
+2025-12-15 10:47:02,965 - bilibili_collecter - INFO -    -> 已补全: BV1kZmEBGENr ()
+2025-12-15 10:47:13,340 - bilibili_collecter - INFO -    -> 已补全: BV1npmuBLEKV ()
+2025-12-15 10:47:23,668 - bilibili_collecter - INFO -    -> 已补全: BV18ZmLB1EMU ()
+2025-12-15 10:47:33,974 - bilibili_collecter - INFO -    -> 已补全: BV1cJmEBuEuA ()
+2025-12-15 10:47:44,283 - bilibili_collecter - INFO -    -> 已补全: BV1LqmRBYEqU ()
+2025-12-15 10:47:54,533 - bilibili_collecter - INFO -    -> 已补全: BV1ZYmRBNEWv ()
+2025-12-15 10:48:04,880 - bilibili_collecter - INFO -    -> 已补全: BV1aimEBtEH2 ()
+2025-12-15 10:48:15,289 - bilibili_collecter - INFO -    -> 已补全: BV1XsmGB6Ed2 ()
+2025-12-15 10:48:25,615 - bilibili_collecter - INFO -    -> 已补全: BV15sm5BJE9f ()
+2025-12-15 10:48:35,923 - bilibili_collecter - INFO -    -> 已补全: BV1opmjBtEsY ()
+2025-12-15 10:48:46,220 - bilibili_collecter - INFO -    -> 已补全: BV1h1muB8EA4 ()
+2025-12-15 10:48:56,503 - bilibili_collecter - INFO -    -> 已补全: BV1YKmPBQE6P ()
+2025-12-15 10:49:06,817 - bilibili_collecter - INFO -    -> 已补全: BV1yXm8BLEdk ()
+2025-12-15 10:49:17,058 - bilibili_collecter - INFO -    -> 已补全: BV1wJmEBuEtT ()
+2025-12-15 10:49:27,366 - bilibili_collecter - INFO -    -> 已补全: BV1HBmQBNEw9 ()
+2025-12-15 10:49:37,601 - bilibili_collecter - INFO -    -> 已补全: BV13dm7BREdU ()
+2025-12-15 10:49:47,832 - bilibili_collecter - INFO -    -> 已补全: BV1VmmmBkEAY ()
+2025-12-15 10:49:58,114 - bilibili_collecter - INFO -    -> 已补全: BV1BAm7BcEfg ()
+2025-12-15 10:50:08,511 - bilibili_collecter - INFO -    -> 已补全: BV1DzmEBsEaG ()
+2025-12-15 10:50:18,811 - bilibili_collecter - INFO -    -> 已补全: BV1qQmgB5Ebo ()
+2025-12-15 10:50:29,150 - bilibili_collecter - INFO -    -> 已补全: BV1FMmGBpEqw ()
+2025-12-15 10:50:39,409 - bilibili_collecter - INFO -    -> 已补全: BV1b2mXBUEFN ()
+2025-12-15 10:50:49,716 - bilibili_collecter - INFO -    -> 已补全: BV1jF2DBJEk3 ()
+2025-12-15 10:50:59,935 - bilibili_collecter - INFO - 🔧 [Maintainer] 本批次将处理 50 个视频...
+2025-12-15 10:51:00,235 - bilibili_collecter - INFO -    -> 已补全: BV12em9B1EFj ()
+2025-12-15 10:51:10,616 - bilibili_collecter - INFO -    -> 已补全: BV19HmdBaEb3 ()
+2025-12-15 10:51:20,959 - bilibili_collecter - INFO -    -> 已补全: BV1Y1m3BME3F ()
+2025-12-15 10:51:31,252 - bilibili_collecter - INFO -    -> 已补全: BV1dzmsBUEvi ()
+2025-12-15 10:51:41,540 - bilibili_collecter - INFO -    -> 已补全: BV1pam7B3EmT ()
+2025-12-15 10:51:51,851 - bilibili_collecter - INFO -    -> 已补全: BV1bbmdBoEJi ()
+2025-12-15 10:52:02,145 - bilibili_collecter - INFO -    -> 已补全: BV1dFUMBNEcW ()
+2025-12-15 10:52:12,462 - bilibili_collecter - INFO -    -> 已补全: BV1fWmEBvEf5 ()
+2025-12-15 10:52:22,703 - bilibili_collecter - INFO -    -> 已补全: BV1g5m4ByETJ ()
+2025-12-15 10:52:33,051 - bilibili_collecter - INFO -    -> 已补全: BV1iymLBsEY8 ()
+2025-12-15 10:52:43,459 - bilibili_collecter - INFO -    -> 已补全: BV1XJmgBKERt ()
+2025-12-15 10:52:53,738 - bilibili_collecter - INFO -    -> 已补全: BV1RQ2eBBEUW ()
+2025-12-15 10:53:04,047 - bilibili_collecter - INFO -    -> 已补全: BV1yo2UBhE6b ()
+2025-12-15 10:53:14,360 - bilibili_collecter - INFO -    -> 已补全: BV118m7BkEe7 ()
+2025-12-15 10:53:24,678 - bilibili_collecter - INFO -    -> 已补全: BV1VCm3BzEkK ()
+2025-12-15 10:53:35,004 - bilibili_collecter - INFO -    -> 已补全: BV1AwmgBUENU ()
+2025-12-15 10:53:45,317 - bilibili_collecter - INFO -    -> 已补全: BV118m7BkENN ()
+2025-12-15 10:53:55,675 - bilibili_collecter - INFO -    -> 已补全: BV1uymuBcE6D ()
+2025-12-15 10:54:05,938 - bilibili_collecter - INFO -    -> 已补全: BV1iimFByEu3 ()
+2025-12-15 10:54:16,235 - bilibili_collecter - INFO -    -> 已补全: BV1gcmXBJEhM ()
+2025-12-15 10:54:26,434 - bilibili_collecter - INFO -    -> 已补全: BV11omFBcEJa ()
+2025-12-15 10:54:36,730 - bilibili_collecter - INFO -    -> 已补全: BV1rT2QBaEqA ()
+2025-12-15 10:54:47,121 - bilibili_collecter - INFO -    -> 已补全: BV1cmmYBjEKB ()
+2025-12-15 10:54:57,436 - bilibili_collecter - INFO -    -> 已补全: BV17Km7BFEnq ()
+2025-12-15 10:55:07,716 - bilibili_collecter - INFO -    -> 已补全: BV15wmpBTEuX ()
+2025-12-15 10:55:18,047 - bilibili_collecter - INFO -    -> 已补全: BV1PvmMBEE2L ()
+2025-12-15 10:55:28,362 - bilibili_collecter - INFO -    -> 已补全: BV1n8msBdE47 ()
+2025-12-15 10:55:38,671 - bilibili_collecter - INFO -    -> 已补全: BV1i7m2B5Eff ()
+2025-12-15 10:55:48,968 - bilibili_collecter - INFO -    -> 已补全: BV1wwmgBUEog ()
+2025-12-15 10:55:59,275 - bilibili_collecter - INFO -    -> 已补全: BV1VZm9BFEm9 ()
+2025-12-15 10:56:09,587 - bilibili_collecter - INFO -    -> 已补全: BV1wnmXBiENB ()
+2025-12-15 10:56:19,914 - bilibili_collecter - INFO -    -> 已补全: BV12ymUBYEtN ()
+2025-12-15 10:56:30,307 - bilibili_collecter - INFO -    -> 已补全: BV16g2QB8Enk ()
+2025-12-15 10:56:40,555 - bilibili_collecter - INFO -    -> 已补全: BV1TEmsBPEn1 ()
+2025-12-15 10:56:50,867 - bilibili_collecter - INFO -    -> 已补全: BV1i7mdBNE8M ()
+2025-12-15 10:57:01,173 - bilibili_collecter - INFO -    -> 已补全: BV1Nv2SBeEdy ()
+2025-12-15 10:57:11,423 - bilibili_collecter - INFO -    -> 已补全: BV1vJmZBrE2A ()
+2025-12-15 10:57:21,721 - bilibili_collecter - INFO -    -> 已补全: BV1ComTB5Eek ()
+2025-12-15 10:57:32,043 - bilibili_collecter - INFO -    -> 已补全: BV1jrmmB2EmH ()
+2025-12-15 10:57:42,327 - bilibili_collecter - INFO -    -> 已补全: BV1yFmGBZEtr ()
+2025-12-15 10:57:52,613 - bilibili_collecter - INFO -    -> 已补全: BV1BCmKBPErf ()
+2025-12-15 10:58:02,909 - bilibili_collecter - INFO -    -> 已补全: BV12zmGBcEtT ()
+2025-12-15 10:58:13,200 - bilibili_collecter - INFO -    -> 已补全: BV1TPmEBJEoH ()
+2025-12-15 10:58:23,479 - bilibili_collecter - INFO -    -> 已补全: BV1yK2QBAEHv ()
+2025-12-15 10:58:33,792 - bilibili_collecter - INFO -    -> 已补全: BV1Jtm3BSE3s ()
+2025-12-15 10:58:44,085 - bilibili_collecter - INFO -    -> 已补全: BV1oxmjBxEb7 ()
+2025-12-15 10:58:54,369 - bilibili_collecter - INFO -    -> 已补全: BV1AVmEBVEtj ()
+2025-12-15 10:59:04,691 - bilibili_collecter - INFO -    -> 已补全: BV1FNmgB2EA1 ()
+2025-12-15 10:59:14,996 - bilibili_collecter - INFO -    -> 已补全: BV1PFmGBZEEw ()
+2025-12-15 10:59:25,288 - bilibili_collecter - INFO -    -> 已补全: BV1h5m7BXEf8 ()
+2025-12-15 10:59:35,570 - bilibili_collecter - INFO - 🔧 [Maintainer] 本批次将处理 50 个视频...
+2025-12-15 10:59:35,855 - bilibili_collecter - INFO -    -> 已补全: BV1MD2UBiEfz ()
+2025-12-15 10:59:46,161 - bilibili_collecter - INFO -    -> 已补全: BV1BvmeBVEFq ()
+2025-12-15 10:59:56,443 - bilibili_collecter - INFO -    -> 已补全: BV1B1m7BaEKX ()
+2025-12-15 11:00:06,730 - bilibili_collecter - INFO -    -> 已补全: BV13tm2BqEHN ()
+2025-12-15 11:00:17,014 - bilibili_collecter - INFO -    -> 已补全: BV1tQmuBxEP5 ()
+2025-12-15 11:00:27,316 - bilibili_collecter - INFO -    -> 已补全: BV13RmSB1Ecx ()
+2025-12-15 11:00:37,615 - bilibili_collecter - INFO -    -> 已补全: BV1ygmtBTEAC ()
+2025-12-15 11:00:47,882 - bilibili_collecter - INFO -    -> 已补全: BV1XJmgBKEu5 ()
+2025-12-15 11:00:58,163 - bilibili_collecter - INFO -    -> 已补全: BV1mqm5BgEdK ()
+2025-12-15 11:01:08,401 - bilibili_collecter - INFO -    -> 已补全: BV1TTmEB7Ei9 ()
+2025-12-15 11:01:18,673 - bilibili_collecter - INFO -    -> 已补全: BV1YZmMBaE5F ()
+2025-12-15 11:01:28,939 - bilibili_collecter - INFO -    -> 已补全: BV1D8mcBBEAr ()
+2025-12-15 11:01:39,272 - bilibili_collecter - INFO -    -> 已补全: BV18wm8BnEr7 ()
+2025-12-15 11:01:49,521 - bilibili_collecter - INFO -    -> 已补全: BV1w9mjBMECR ()
+2025-12-15 11:01:59,824 - bilibili_collecter - INFO -    -> 已补全: BV1oUm7B8EnH ()
+2025-12-15 11:02:10,075 - bilibili_collecter - INFO -    -> 已补全: BV1NamQBgEVZ ()
+2025-12-15 11:02:20,383 - bilibili_collecter - INFO -    -> 已补全: BV1fhmoB5EQ1 ()
+2025-12-15 11:02:30,670 - bilibili_collecter - INFO -    -> 已补全: BV1E8muB6EAr ()
+2025-12-15 11:02:40,960 - bilibili_collecter - INFO -    -> 已补全: BV1icmLB9EtZ ()
+2025-12-15 11:02:51,201 - bilibili_collecter - INFO -    -> 已补全: BV1D9mLBjEXt ()
+2025-12-15 11:03:01,516 - bilibili_collecter - INFO -    -> 已补全: BV1LmmLBWEQT ()
+2025-12-15 11:03:11,847 - bilibili_collecter - INFO -    -> 已补全: BV1ogmMBeEAV ()
+2025-12-15 11:03:22,149 - bilibili_collecter - INFO -    -> 已补全: BV1svmQBTETy ()
+2025-12-15 11:03:32,457 - bilibili_collecter - INFO -    -> 已补全: BV1TNmEBUEnk ()
+2025-12-15 11:03:42,777 - bilibili_collecter - INFO -    -> 已补全: BV1KgmEBLEU3 ()
+2025-12-15 11:03:53,098 - bilibili_collecter - INFO -    -> 已补全: BV1vfmdBTEti ()
+2025-12-15 11:04:03,406 - bilibili_collecter - INFO -    -> 已补全: BV1cFmMBGEKj ()
+2025-12-15 11:04:13,683 - bilibili_collecter - INFO -    -> 已补全: BV1somaBnEnT ()
+2025-12-15 11:04:23,967 - bilibili_collecter - INFO -    -> 已补全: BV1YWmdBcEe6 ()
+2025-12-15 11:04:34,312 - bilibili_collecter - INFO -    -> 已补全: BV15GmhBaEZF ()
+2025-12-15 11:04:44,530 - bilibili_collecter - INFO -    -> 已补全: BV1Y3m7BREYr ()
+2025-12-15 11:04:54,828 - bilibili_collecter - INFO -    -> 已补全: BV1GwmRB4E42 ()
+2025-12-15 11:05:05,087 - bilibili_collecter - INFO -    -> 已补全: BV13XmVB3E5Y ()
+2025-12-15 11:05:15,392 - bilibili_collecter - INFO -    -> 已补全: BV1RTmKBZEp6 ()
+2025-12-15 11:05:25,632 - bilibili_collecter - INFO -    -> 已补全: BV15Sm7BfEy1 ()
+2025-12-15 11:05:35,964 - bilibili_collecter - INFO -    -> 已补全: BV1pbmmBRE3L ()
+2025-12-15 11:05:46,256 - bilibili_collecter - INFO -    -> 已补全: BV1LGmhBaEgr ()
+2025-12-15 11:05:56,550 - bilibili_collecter - INFO -    -> 已补全: BV1dmm7BcEDA ()
+2025-12-15 11:06:06,781 - bilibili_collecter - INFO -    -> 已补全: BV1ATmUBfEUx ()
+2025-12-15 11:06:17,134 - bilibili_collecter - INFO -    -> 已补全: BV1Upm7B7EGG ()
+2025-12-15 11:06:27,456 - bilibili_collecter - INFO -    -> 已补全: BV1jJm5BXEqk ()
+2025-12-15 11:06:37,774 - bilibili_collecter - INFO -    -> 已补全: BV1drmmByErg ()
+2025-12-15 11:06:48,108 - bilibili_collecter - INFO -    -> 已补全: BV1H2mdBLEqr ()
+2025-12-15 11:06:58,362 - bilibili_collecter - INFO -    -> 已补全: BV1P3mEByEWE ()
+2025-12-15 11:07:08,659 - bilibili_collecter - INFO -    -> 已补全: BV18nm7BUEsU ()
+2025-12-15 11:07:18,953 - bilibili_collecter - INFO -    -> 已补全: BV1Bx2ZBCEDu ()
+2025-12-15 11:07:29,267 - bilibili_collecter - INFO -    -> 已补全: BV1Xbm5B1Eyf ()
+2025-12-15 11:07:39,530 - bilibili_collecter - INFO -    -> 已补全: BV1Gdm7BRECo ()
+2025-12-15 11:07:49,836 - bilibili_collecter - INFO -    -> 已补全: BV1N8mbBGEZ6 ()
+2025-12-15 11:08:00,157 - bilibili_collecter - INFO -    -> 已补全: BV1kYm4BaEuK ()
+2025-12-15 11:08:10,423 - bilibili_collecter - INFO - 🔧 [Maintainer] 本批次将处理 40 个视频...
+2025-12-15 11:08:10,714 - bilibili_collecter - INFO -    -> 已补全: BV1AamKBkEzW ()
+2025-12-15 11:08:21,011 - bilibili_collecter - INFO -    -> 已补全: BV16xmuBVExG ()
+2025-12-15 11:08:31,292 - bilibili_collecter - INFO -    -> 已补全: BV1GZm7BWETf ()
+2025-12-15 11:08:41,505 - bilibili_collecter - INFO -    -> 已补全: BV1fwmKBwEyp ()
+2025-12-15 11:08:51,748 - bilibili_collecter - INFO -    -> 已补全: BV1dbmEBwEaK ()
+2025-12-15 11:09:02,045 - bilibili_collecter - INFO -    -> 已补全: BV1Sem2BaEAL ()
+2025-12-15 11:09:12,339 - bilibili_collecter - INFO -    -> 已补全: BV1nkmQBaETZ ()
+2025-12-15 11:09:22,653 - bilibili_collecter - INFO -    -> 已补全: BV1BHmtBZEja ()
+2025-12-15 11:09:33,021 - bilibili_collecter - INFO -    -> 已补全: BV1vBmFBVEDT ()
+2025-12-15 11:09:43,326 - bilibili_collecter - INFO -    -> 已补全: BV1ntm3BSE8y ()
+2025-12-15 11:09:53,738 - bilibili_collecter - INFO -    -> 已补全: BV1DMm3BYEha ()
+2025-12-15 11:10:04,044 - bilibili_collecter - INFO -    -> 已补全: BV1qPm7B8E3C ()
+2025-12-15 11:10:14,430 - bilibili_collecter - INFO -    -> 已补全: BV17km4BxEWe ()
+2025-12-15 11:10:24,760 - bilibili_collecter - INFO -    -> 已补全: BV1YmmmBkEco ()
+2025-12-15 11:10:35,065 - bilibili_collecter - INFO -    -> 已补全: BV1jTm7BbEoR ()
+2025-12-15 11:10:45,560 - bilibili_collecter - INFO -    -> 已补全: BV1comNBiE4Q ()
+2025-12-15 11:10:55,844 - bilibili_collecter - INFO -    -> 已补全: BV1QnmgBvEWh ()
+2025-12-15 11:11:06,135 - bilibili_collecter - INFO -    -> 已补全: BV1ZpmjBtExQ ()
+2025-12-15 11:11:16,425 - bilibili_collecter - INFO -    -> 已补全: BV1pbmmBREEC ()
+2025-12-15 11:11:26,715 - bilibili_collecter - INFO -    -> 已补全: BV1xxmSBvE1z ()
+2025-12-15 11:11:37,032 - bilibili_collecter - INFO -    -> 已补全: BV1qfm2BLEfd ()
+2025-12-15 11:11:47,285 - bilibili_collecter - INFO -    -> 已补全: BV1sUmjBrE7d ()
+2025-12-15 11:11:57,574 - bilibili_collecter - INFO -    -> 已补全: BV1ztm3BSESD ()
+2025-12-15 11:12:07,813 - bilibili_collecter - INFO -    -> 已补全: BV1tbmQBGEWU ()
+2025-12-15 11:12:18,075 - bilibili_collecter - INFO -    -> 已补全: BV1HGmjBKExF ()
+2025-12-15 11:12:28,388 - bilibili_collecter - INFO -    -> 已补全: BV1k7m8BuEFH ()
+2025-12-15 11:12:38,701 - bilibili_collecter - INFO -    -> 已补全: BV1eKmmB6E4D ()
+2025-12-15 11:12:49,001 - bilibili_collecter - INFO -    -> 已补全: BV1sDmTBEEVQ ()
+2025-12-15 11:12:59,249 - bilibili_collecter - INFO -    -> 已补全: BV1TSmuBoE4L ()
+2025-12-15 11:13:09,567 - bilibili_collecter - INFO -    -> 已补全: BV1bsm9BQESm ()
+2025-12-15 11:13:19,853 - bilibili_collecter - INFO -    -> 已补全: BV18YmxBkES4 ()
+2025-12-15 11:13:30,180 - bilibili_collecter - INFO -    -> 已补全: BV17ym7BAECP ()
+2025-12-15 11:13:40,529 - bilibili_collecter - INFO -    -> 已补全: BV1jy2CBNEDL ()
+2025-12-15 11:13:50,778 - bilibili_collecter - INFO -    -> 已补全: BV14NmEBUE8N ()
+2025-12-15 11:14:01,005 - bilibili_collecter - INFO -    -> 已补全: BV1v9mMBNEDt ()
+2025-12-15 11:14:11,304 - bilibili_collecter - INFO -    -> 已补全: BV1KMmEB2Emw ()
+2025-12-15 11:14:21,618 - bilibili_collecter - INFO -    -> 已补全: BV1PHmoBHExw ()
+2025-12-15 11:14:31,930 - bilibili_collecter - INFO -    -> 已补全: BV1NYmMBSEnG ()
+2025-12-15 11:14:42,135 - bilibili_collecter - INFO -    -> 已补全: BV1iRm9BwEQL ()
+2025-12-15 11:14:52,386 - bilibili_collecter - INFO -    -> 已补全: BV1Zzm4B4EfS ()
+2025-12-15 11:15:02,655 - bilibili_collecter - INFO - ✅ [Maintainer] 所有视频详情已同步完成！
+2025-12-15 11:15:02,656 - apscheduler.executors.default - INFO - Job "BilibiliAdapter._collect_rank (trigger: interval[13:00:00], next run at: 2025-12-15 23:25:12 +08)" executed successfully
+2025-12-15 11:25:12,990 - apscheduler.executors.default - INFO - Running job "BilibiliAdapter._collect_home (trigger: interval[2:00:00], next run at: 2025-12-15 13:25:12 +08)" (scheduled at 2025-12-15 11:25:12.972748+08:00)
+2025-12-15 11:25:12,991 - bilibili_collecter - INFO - 📡 [Task] 启动: 首页推荐采集 (目标 20 条)...
+2025-12-15 11:25:12,991 - bilibili_collecter - INFO - 📡 [API] 请求首页推荐，目标 20 条...
+2025-12-15 11:25:14,778 - bilibili_collecter - INFO - 💾 [home_feed] 入库成功: 更新了 20 条视频数据
+2025-12-15 11:25:14,778 - bilibili_collecter - INFO - 🔧 [Maintainer] 开始扫描未同步详情的视频...
+2025-12-15 11:25:15,072 - bilibili_collecter - INFO - 🔧 [Maintainer] 本批次将处理 20 个视频...
+2025-12-15 11:25:15,258 - bilibili_collecter - INFO -    -> 已补全: BV1tL2jBgEwh ()
+2025-12-15 11:25:25,553 - bilibili_collecter - INFO -    -> 已补全: BV1Un1UBAER1 ()
+2025-12-15 11:25:35,883 - bilibili_collecter - INFO -    -> 已补全: BV12Z2jB6EA8 ()
+2025-12-15 11:25:46,179 - bilibili_collecter - INFO -    -> 已补全: BV1RFS5BpEGK ()
+2025-12-15 11:25:56,465 - bilibili_collecter - INFO -    -> 已补全: BV1dzmsBUEvi ()
+2025-12-15 11:26:06,732 - bilibili_collecter - INFO -    -> 已补全: BV1Sb2LBrEGq ()
+2025-12-15 11:26:17,047 - bilibili_collecter - INFO -    -> 已补全: BV17TyHBPEYd ()
+2025-12-15 11:26:27,344 - bilibili_collecter - INFO -    -> 已补全: BV1oxShBzEna ()
+2025-12-15 11:26:37,632 - bilibili_collecter - INFO -    -> 已补全: BV1S3mwBzE6M ()
+2025-12-15 11:26:47,924 - bilibili_collecter - INFO -    -> 已补全: BV1Q5ygBfERB ()
+2025-12-15 11:26:58,224 - bilibili_collecter - INFO -    -> 已补全: BV1fwyHBiEic ()
+2025-12-15 11:27:08,444 - bilibili_collecter - INFO -    -> 已补全: BV12JUkBJEYa ()
+2025-12-15 11:27:18,758 - bilibili_collecter - INFO -    -> 已补全: BV1TEkUB9EG4 ()
+2025-12-15 11:27:29,139 - bilibili_collecter - INFO -    -> 已补全: BV1nZCvBkEJM ()
+2025-12-15 11:27:39,461 - bilibili_collecter - INFO -    -> 已补全: BV1zFUWBnEmV ()
+2025-12-15 11:27:49,843 - bilibili_collecter - INFO -    -> 已补全: BV1FYSjBzEh8 ()
+2025-12-15 11:28:00,076 - bilibili_collecter - INFO -    -> 已补全: BV1XLUZBMEPN ()
+2025-12-15 11:28:10,411 - bilibili_collecter - INFO -    -> 已补全: BV1FtUbBqEy7 ()
+2025-12-15 11:28:20,727 - bilibili_collecter - INFO -    -> 已补全: BV13AmpBiE2o ()
+2025-12-15 11:28:31,028 - bilibili_collecter - INFO -    -> 已补全: BV112S7BUE6h ()
+2025-12-15 11:28:41,305 - bilibili_collecter - INFO - ✅ [Maintainer] 所有视频详情已同步完成！
+2025-12-15 11:28:41,305 - apscheduler.executors.default - INFO - Job "BilibiliAdapter._collect_home (trigger: interval[2:00:00], next run at: 2025-12-15 13:25:12 +08)" executed successfully
+2025-12-15 12:25:12,987 - apscheduler.executors.default - INFO - Running job "BilibiliAdapter.run_analyze (trigger: interval[3:00:00], next run at: 2025-12-15 15:25:12 +08)" (scheduled at 2025-12-15 12:25:12.976332+08:00)
+2025-12-15 12:25:13,263 - root - INFO - Loaded 50 videos from DB.
+2025-12-15 12:25:13,266 - root - INFO - ⚙️ Processing batch of 50 videos...
+2025-12-15 12:25:13,359 - root - INFO - 💾 Saved scores for 50 videos.
+2025-12-15 12:25:13,665 - root - INFO - Loaded 50 videos from DB.
+2025-12-15 12:25:13,667 - root - INFO - ⚙️ Processing batch of 50 videos...
+2025-12-15 12:25:13,771 - root - INFO - 💾 Saved scores for 50 videos.
+2025-12-15 12:25:14,076 - root - INFO - Loaded 50 videos from DB.
+2025-12-15 12:25:14,078 - root - INFO - ⚙️ Processing batch of 50 videos...
+2025-12-15 12:25:14,181 - root - INFO - 💾 Saved scores for 50 videos.
+2025-12-15 12:25:14,543 - root - INFO - Loaded 50 videos from DB.
+2025-12-15 12:25:14,546 - root - INFO - ⚙️ Processing batch of 50 videos...
+2025-12-15 12:25:14,664 - root - INFO - 💾 Saved scores for 50 videos.
+2025-12-15 12:25:14,992 - root - INFO - Loaded 50 videos from DB.
+2025-12-15 12:25:14,995 - root - INFO - ⚙️ Processing batch of 50 videos...
+2025-12-15 12:25:15,088 - root - INFO - 💾 Saved scores for 50 videos.
+2025-12-15 12:25:15,451 - root - INFO - Loaded 50 videos from DB.
+2025-12-15 12:25:15,454 - root - INFO - ⚙️ Processing batch of 50 videos...
+2025-12-15 12:25:15,576 - root - INFO - 💾 Saved scores for 50 videos.
+2025-12-15 12:25:15,918 - root - INFO - Loaded 42 videos from DB.
+2025-12-15 12:25:15,920 - root - INFO - ⚙️ Processing batch of 42 videos...
+2025-12-15 12:25:16,003 - root - INFO - 💾 Saved scores for 42 videos.
+2025-12-15 12:25:16,276 - root - INFO - Loaded 0 videos from DB.
+2025-12-15 12:25:16,277 - apscheduler.executors.default - INFO - Job "BilibiliAdapter.run_analyze (trigger: interval[3:00:00], next run at: 2025-12-15 15:25:12 +08)" executed successfully
+2025-12-15 13:25:12,994 - apscheduler.executors.default - INFO - Running job "BilibiliAdapter._collect_home (trigger: interval[2:00:00], next run at: 2025-12-15 15:25:12 +08)" (scheduled at 2025-12-15 13:25:12.972748+08:00)
+2025-12-15 13:25:12,996 - bilibili_collecter - INFO - 📡 [Task] 启动: 首页推荐采集 (目标 20 条)...
+2025-12-15 13:25:12,997 - bilibili_collecter - INFO - 📡 [API] 请求首页推荐，目标 20 条...
+2025-12-15 13:25:14,766 - bilibili_collecter - INFO - 💾 [home_feed] 入库成功: 更新了 20 条视频数据
+2025-12-15 13:25:14,766 - bilibili_collecter - INFO - 🔧 [Maintainer] 开始扫描未同步详情的视频...
+2025-12-15 13:25:15,040 - bilibili_collecter - INFO - 🔧 [Maintainer] 本批次将处理 20 个视频...
+2025-12-15 13:25:15,380 - bilibili_collecter - INFO -    -> 已补全: BV1LKCeBbE54 ()
+2025-12-15 13:25:25,638 - bilibili_collecter - INFO -    -> 已补全: BV1U2mXBmEFE ()
+2025-12-15 13:25:35,924 - bilibili_collecter - INFO -    -> 已补全: BV1Qx2LBCEhj ()
+2025-12-15 13:25:46,241 - bilibili_collecter - INFO -    -> 已补全: BV1BCmKBPErf ()
+2025-12-15 13:25:56,570 - bilibili_collecter - INFO -    -> 已补全: BV1z6mKBKE7J ()
+2025-12-15 13:26:06,834 - bilibili_collecter - INFO -    -> 已补全: BV1XNSjBoER6 ()
+2025-12-15 13:26:17,177 - bilibili_collecter - INFO -    -> 已补全: BV1d42kBoETF ()
+2025-12-15 13:26:27,502 - bilibili_collecter - INFO -    -> 已补全: BV1WaUWBbEf4 ()
+2025-12-15 13:26:37,823 - bilibili_collecter - INFO -    -> 已补全: BV1SvSPBUEu9 ()
+2025-12-15 13:26:48,105 - bilibili_collecter - INFO -    -> 已补全: BV16uUzB8ENH ()
+2025-12-15 13:26:58,327 - bilibili_collecter - INFO -    -> 已补全: BV1Rv25BmEPn ()
+2025-12-15 13:27:08,604 - bilibili_collecter - INFO -    -> 已补全: BV1Gx1eBYEXF ()
+2025-12-15 13:27:18,945 - bilibili_collecter - INFO -    -> 已补全: BV1fps7zoE8c ()
+2025-12-15 13:27:29,237 - bilibili_collecter - INFO -    -> 已补全: BV1YBSkBcE3i ()
+2025-12-15 13:27:39,532 - bilibili_collecter - INFO -    -> 已补全: BV1UuULBGEwm ()
+2025-12-15 13:27:49,829 - bilibili_collecter - INFO -    -> 已补全: BV1BjUaBrEPs ()
+2025-12-15 13:28:00,236 - bilibili_collecter - INFO -    -> 已补全: BV1DTU6BSEjX ()
+2025-12-15 13:28:10,562 - bilibili_collecter - INFO -    -> 已补全: BV1WRSgBFEvU ()
+2025-12-15 13:28:20,847 - bilibili_collecter - INFO -    -> 已补全: BV14v2LBqE9k ()
+2025-12-15 13:28:31,151 - bilibili_collecter - INFO -    -> 已补全: BV1Wdy3BSE2M ()
+2025-12-15 13:28:41,448 - bilibili_collecter - INFO - ✅ [Maintainer] 所有视频详情已同步完成！
+2025-12-15 13:28:41,448 - apscheduler.executors.default - INFO - Job "BilibiliAdapter._collect_home (trigger: interval[2:00:00], next run at: 2025-12-15 15:25:12 +08)" executed successfully
+2025-12-15 15:25:12,982 - apscheduler.executors.default - INFO - Running job "BilibiliAdapter._collect_home (trigger: interval[2:00:00], next run at: 2025-12-15 17:25:12 +08)" (scheduled at 2025-12-15 15:25:12.972748+08:00)
+2025-12-15 15:25:12,982 - apscheduler.executors.default - INFO - Running job "BilibiliAdapter.run_analyze (trigger: interval[3:00:00], next run at: 2025-12-15 18:25:12 +08)" (scheduled at 2025-12-15 15:25:12.976332+08:00)
+2025-12-15 15:25:12,983 - bilibili_collecter - INFO - 📡 [Task] 启动: 首页推荐采集 (目标 20 条)...
+2025-12-15 15:25:12,983 - bilibili_collecter - INFO - 📡 [API] 请求首页推荐，目标 20 条...
+2025-12-15 15:25:13,309 - root - INFO - Loaded 20 videos from DB.
+2025-12-15 15:25:13,311 - root - INFO - ⚙️ Processing batch of 20 videos...
+2025-12-15 15:25:13,358 - root - INFO - 💾 Saved scores for 20 videos.
+2025-12-15 15:25:13,647 - root - INFO - Loaded 0 videos from DB.
+2025-12-15 15:25:13,648 - apscheduler.executors.default - INFO - Job "BilibiliAdapter.run_analyze (trigger: interval[3:00:00], next run at: 2025-12-15 18:25:12 +08)" executed successfully
+2025-12-15 15:25:14,735 - bilibili_collecter - INFO - 💾 [home_feed] 入库成功: 更新了 20 条视频数据
+2025-12-15 15:25:14,735 - bilibili_collecter - INFO - 🔧 [Maintainer] 开始扫描未同步详情的视频...
+2025-12-15 15:25:15,013 - bilibili_collecter - INFO - 🔧 [Maintainer] 本批次将处理 20 个视频...
+2025-12-15 15:25:15,316 - bilibili_collecter - INFO -    -> 已补全: BV1NQmTBmEj5 ()
+2025-12-15 15:25:25,604 - bilibili_collecter - INFO -    -> 已补全: BV13VCeB9EqX ()
+2025-12-15 15:25:35,893 - bilibili_collecter - INFO -    -> 已补全: BV1BJ29BwEPP ()
+2025-12-15 15:25:46,199 - bilibili_collecter - INFO -    -> 已补全: BV1Xbm5B1Eyf ()
+2025-12-15 15:25:56,479 - bilibili_collecter - INFO -    -> 已补全: BV1jy2CBNEDL ()
+2025-12-15 15:26:06,799 - bilibili_collecter - INFO -    -> 已补全: BV1rNmHBLEN1 ()
+2025-12-15 15:26:17,121 - bilibili_collecter - INFO -    -> 已补全: BV1xvmHBREuV ()
+2025-12-15 15:26:27,412 - bilibili_collecter - INFO -    -> 已补全: BV1wjUsBbEZB ()
+2025-12-15 15:26:37,741 - bilibili_collecter - INFO -    -> 已补全: BV1aAmRBdEiQ ()
+2025-12-15 15:26:48,063 - bilibili_collecter - INFO -    -> 已补全: BV1LHm5BHEur ()
+2025-12-15 15:26:58,378 - bilibili_collecter - INFO -    -> 已补全: BV1kmUaBnEdf ()
+2025-12-15 15:27:08,680 - bilibili_collecter - INFO -    -> 已补全: BV15GmMBPEUm ()
+2025-12-15 15:27:18,985 - bilibili_collecter - INFO -    -> 已补全: BV17km4BxEeo ()
+2025-12-15 15:27:29,305 - bilibili_collecter - INFO -    -> 已补全: BV1RZC7BUExt ()
+2025-12-15 15:27:39,607 - bilibili_collecter - INFO -    -> 已补全: BV1PNUXB6EKs ()
+2025-12-15 15:27:49,966 - bilibili_collecter - INFO -    -> 已补全: BV1xcS7BJEXn ()
+2025-12-15 15:28:00,299 - bilibili_collecter - INFO -    -> 已补全: BV1m1mtBGE1k ()
+2025-12-15 15:28:10,590 - bilibili_collecter - INFO -    -> 已补全: BV1dmm7BcEDA ()
+2025-12-15 15:28:20,895 - bilibili_collecter - INFO -    -> 已补全: BV1DzmEBsEe5 ()
+2025-12-15 15:28:31,170 - bilibili_collecter - INFO -    -> 已补全: BV1rk2iBpE6Y ()
+2025-12-15 15:28:41,460 - bilibili_collecter - INFO - ✅ [Maintainer] 所有视频详情已同步完成！
+2025-12-15 15:28:41,460 - apscheduler.executors.default - INFO - Job "BilibiliAdapter._collect_home (trigger: interval[2:00:00], next run at: 2025-12-15 17:25:12 +08)" executed successfully
